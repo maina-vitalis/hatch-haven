@@ -1,7 +1,7 @@
-import "server-only";
-
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+
+import { relations } from "./relations";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required. Set it in .env.");
@@ -14,4 +14,4 @@ const pool =
 
 if (process.env.NODE_ENV !== "production") globalForDb.pool = pool;
 
-export const db = drizzle({ client: pool });
+export const db = drizzle({ client: pool, relations });
