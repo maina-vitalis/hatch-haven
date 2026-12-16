@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -13,15 +12,11 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+
 import { authClient } from "@/lib/auth-client";
 
 import { signInSchema } from "../schemas";
+import { PasswordInput } from "./password-input";
 
 type Errors = { email?: string[]; password?: string[]; form?: string };
 
@@ -29,7 +24,6 @@ export function SignInForm() {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,12 +41,18 @@ export function SignInForm() {
 
     const { error } = await authClient.signIn.email(result.data);
 
+    //redirect if not verified
+    if (error?.code === "EMAIL_NOT_VERIFIED") {
+      router.push(
+        `/verify-email?email=${encodeURIComponent(result.data.email)}`,
+      );
+      return;
+    }
+
+    //display the error if its another error
     if (error) {
       setErrors({
-        form:
-          error.code === "EMAIL_NOT_VERIFIED"
-            ? "Verify your email before signing in."
-            : (error.message ?? "Something went wrong. Please try again."),
+        form: error.message ?? "Something went wrong. Please try again.",
       });
       setPending(false);
       return;
@@ -81,25 +81,13 @@ export function SignInForm() {
 
         <Field data-invalid={!!errors.password}>
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <InputGroup className="h-10">
-            <InputGroupInput
-              id="password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              aria-invalid={!!errors.password}
-            />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size="icon-sm"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <PasswordInput
+            id="password"
+            name="password"
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            aria-invalid={!!errors.password}
+          />
           <FieldError>{errors.password?.[0]}</FieldError>
         </Field>
 
