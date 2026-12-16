@@ -3,6 +3,12 @@ import { GoogleButton } from "@/features/auth/components/google-button";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import Link from "next/link";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sign In | Hatch Haven",
+};
+
 export default function SignInPage() {
   return (
     <section className="flex flex-col gap-6 rounded-xl border bg-card p-6 shadow-sm lg:p-8">

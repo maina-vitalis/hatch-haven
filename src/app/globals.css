@@ -65,7 +65,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Radius: buttons and inputs use rounded-lg (8px), cards use rounded-xl (12px) */
+  /* Radius: every size scales from --radius. Sharp corners = 0rem */
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
@@ -86,7 +86,7 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
+  --radius: 0rem; /* keep the unit: calc() breaks on a plain 0 */
   --shadow-studio: 0 2px 10px rgb(28 25 23 / 0.04);
   --background: #faf9f6;
   --foreground: #1c1917;

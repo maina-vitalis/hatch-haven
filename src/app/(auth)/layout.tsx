@@ -14,7 +14,7 @@ export default function AuthLayout({
       <aside className="relative h-56 overflow-hidden lg:col-span-7 lg:h-auto">
         <Image
           src={peacock}
-          alt="Timber aviary at Hatch Haven Acres in Ruai, Nairobi"
+          alt="Blue peacock with its tail feathers fanned out"
           fill
           preload
           sizes="(min-width: 1024px) 58vw, 100vw"
@@ -23,9 +23,9 @@ export default function AuthLayout({
         <div className="absolute inset-0 flex flex-col justify-between bg-linear-to-t from-black/85 via-black/25 to-transparent p-6 lg:p-8">
           <Link
             href="/"
-            className="type-title-md flex items-center gap-2 self-start rounded-full border bg-card px-4 py-1 text-card-foreground"
+            className="type-title-md flex items-center gap-2 self-start border bg-card px-4 py-1 text-card-foreground"
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <span className="flex size-7 items-center justify-center bg-primary text-primary-foreground">
               <BirdIcon className="size-4" />
             </span>
             Hatch Haven
