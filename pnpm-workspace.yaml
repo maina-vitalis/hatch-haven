@@ -1,3 +1,12 @@
 allowBuilds:
+  esbuild: true
   sharp: false
   unrs-resolver: false
+
+# These plugins' latest releases don't declare ESLint 10 support yet.
+# Remove each entry once its plugin does.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-react>eslint: "10"
