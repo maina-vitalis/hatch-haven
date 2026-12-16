@@ -1,26 +1,319 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Hatch Haven Acres theme.
+ * Style with the semantic classes (bg-background, text-primary, bg-success-muted...).
+ * They switch between light and dark automatically, so `dark:` is rarely needed.
+ */
 
 @theme inline {
+  /* Fonts: the --font-* sources are set by next/font in layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-muted: var(--primary-muted);
+  --color-primary-muted-foreground: var(--primary-muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-clay: var(--clay);
+  --color-clay-foreground: var(--clay-foreground);
+  --color-clay-strong: var(--clay-strong);
+  --color-clay-muted: var(--clay-muted);
+  --color-clay-muted-foreground: var(--clay-muted-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-success-muted-foreground: var(--success-muted-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-muted-foreground: var(--warning-muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius: buttons and inputs use rounded-lg (8px), cards use rounded-xl (12px) */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+
+  /* Soft studio shadow for bird cards: shadow-sm */
+  --shadow-sm: var(--shadow-studio);
+
+  /* Motion: ease-enter with duration-220, ease-exit with duration-150 */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --shadow-studio: 0 2px 10px rgb(28 25 23 / 0.04);
+  --background: #faf9f6;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #1b4332;
+  --primary-foreground: #ffffff;
+  --primary-hover: #0e3727;
+  --primary-muted: #cffbe2;
+  --primary-muted-foreground: #002114;
+  --secondary: #f1f1ee;
+  --secondary-foreground: #1c1917;
+  --muted: #f1f1ee;
+  --muted-foreground: #4a4643;
+  --accent: #f1f1ee;
+  --accent-foreground: #1c1917;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --clay: #c85a32;
+  --clay-foreground: #ffffff;
+  --clay-strong: #a23e18;
+  --clay-muted: #ffede8;
+  --clay-muted-foreground: #5c1900;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-muted: #c5ffca;
+  --success-muted-foreground: #00210a;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-muted: #ffede5;
+  --warning-muted-foreground: #532200;
+  --border: #e7e5e4;
+  --input: #c8c6c5;
+  --ring: #1b4332;
+  --chart-1: #1b4332;
+  --chart-2: #c85a32;
+  --chart-3: #b8892b;
+  --chart-4: #4f8a6b;
+  --chart-5: #78716c;
+  --sidebar: #fdfcf9;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #1b4332;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f1ee;
+  --sidebar-accent-foreground: #1c1917;
+  --sidebar-border: #e7e5e4;
+  --sidebar-ring: #1b4332;
+}
+
+.dark {
+  color-scheme: dark;
+  --shadow-studio: 0 2px 10px rgb(0 0 0 / 0.24);
+  --background: #141210;
+  --foreground: #f5f3ee;
+  --card: #1e1b18;
+  --card-foreground: #f5f3ee;
+  --popover: #24201d;
+  --popover-foreground: #f5f3ee;
+  --primary: #8ccba8;
+  --primary-foreground: #002114;
+  --primary-hover: #a5dbbd;
+  --primary-muted: #1b4332;
+  --primary-muted-foreground: #cffbe2;
+  --secondary: #292522;
+  --secondary-foreground: #f5f3ee;
+  --muted: #292522;
+  --muted-foreground: #b5afa8;
+  --accent: #322d29;
+  --accent-foreground: #f5f3ee;
+  --destructive: #ff8a80;
+  --destructive-foreground: #3b0504;
+  --clay: #e58a64;
+  --clay-foreground: #2b0d02;
+  --clay-strong: #f0a07e;
+  --clay-muted: #57240f;
+  --clay-muted-foreground: #ffddd1;
+  --success: #6cc788;
+  --success-foreground: #00210a;
+  --success-muted: #163a22;
+  --success-muted-foreground: #c5ffca;
+  --warning: #eba55a;
+  --warning-foreground: #2e1500;
+  --warning-muted: #47290b;
+  --warning-muted-foreground: #ffddb8;
+  --border: #35302c;
+  --input: #4a443f;
+  --ring: #8ccba8;
+  --chart-1: #8ccba8;
+  --chart-2: #e58a64;
+  --chart-3: #d9b25f;
+  --chart-4: #5fa37f;
+  --chart-5: #a8a29e;
+  --sidebar: #1a1715;
+  --sidebar-foreground: #f5f3ee;
+  --sidebar-primary: #8ccba8;
+  --sidebar-primary-foreground: #002114;
+  --sidebar-accent: #292522;
+  --sidebar-accent-foreground: #f5f3ee;
+  --sidebar-border: #35302c;
+  --sidebar-ring: #8ccba8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Type scale. Named type-* rather than text-* on purpose: cn() treats unknown
+ * text-* names as colours and would drop them next to classes like text-primary.
+ */
+
+@utility type-display {
+  font-family: var(--font-jakarta);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.125rem;
+  letter-spacing: -0.25px;
+
+  @variant md {
+    font-size: 2.5rem;
+    line-height: 3rem;
+    letter-spacing: -0.5px;
+  }
+}
+
+@utility type-headline-lg {
+  font-family: var(--font-jakarta);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.875rem;
+  letter-spacing: -0.2px;
+
+  @variant md {
+    font-size: 2rem;
+    line-height: 2.375rem;
+    letter-spacing: -0.25px;
+  }
+}
+
+@utility type-headline-md {
+  font-family: var(--font-jakarta);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.15px;
+}
+
+@utility type-title-lg {
+  font-family: var(--font-jakarta);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+@utility type-title-md {
+  font-family: var(--font-jakarta);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+}
+
+@utility type-body-lg {
+  font-family: var(--font-inter);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+@utility type-body-md {
+  font-family: var(--font-inter);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.3125rem;
+}
+
+@utility type-body-sm {
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+@utility type-label-lg {
+  font-family: var(--font-inter);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+@utility type-label-md {
+  font-family: var(--font-inter);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.2px;
+}
+
+@utility type-label-sm {
+  font-family: var(--font-inter);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 0.875rem;
+  letter-spacing: 0.3px;
+}
+
+@utility type-mono-md {
+  font-family: var(--font-jetbrains);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-mono-sm {
+  font-family: var(--font-jetbrains);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
 }
