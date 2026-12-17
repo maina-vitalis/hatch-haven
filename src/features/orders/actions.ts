@@ -3,8 +3,8 @@
 import { requireUser } from "@/features/auth/guard";
 import { CheckoutError, placeOrder } from "./place-order";
 import { checkoutSchema, type CheckoutInput } from "./schemas";
-import { startPaymentOrder } from "../payment/start-payment";
 import { getMyOrder } from "./queries";
+import { startPaymentOrder } from "../payment/start-payment";
 
 type Result = { orderNumber: string } | { error: string };
 
