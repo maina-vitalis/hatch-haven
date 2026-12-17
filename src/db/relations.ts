@@ -28,4 +28,17 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.user.id,
     }),
   },
+
+  //catalog
+  products: {
+    birdDetails: r.one.birdDetails({
+      from: r.products.id,
+      to: r.birdDetails.productId,
+    }),
+
+    hatchingEggBatch: r.one.hatchingEggBatches({
+      from: r.products.id,
+      to: r.hatchingEggBatches.productId,
+    }),
+  },
 }));
