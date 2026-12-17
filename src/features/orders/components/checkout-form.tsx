@@ -215,13 +215,26 @@ export function CheckoutForm({ name }: { name: string }) {
         </div>
         <div className="type-title-md flex justify-between">
           <span>Total</span>
-          <span className="font-mono tabular-nums">
-            {formatKes(subtotal)}
-          </span>
+          <span className="font-mono tabular-nums">{formatKes(subtotal)}</span>
         </div>
         <FieldError>{errors.form}</FieldError>
+        <div className="type-body-sm border bg-muted p-3 text-muted-foreground">
+          <p>
+            When you tap the button, we send an M-Pesa request for{" "}
+            <strong className="text-foreground">{formatKes(subtotal)}</strong>{" "}
+            to your phone. Enter your M-Pesa PIN there to pay.
+          </p>
+          {method === "courier" && (
+            <p className="mt-2">
+              This pays for your items only. We will call you to agree the
+              delivery price.
+            </p>
+          )}
+        </div>
         <Button type="submit" className="h-11 w-full" disabled={pending}>
-          {pending ? "Placing Order…" : "Place Order"}
+          {pending
+            ? "Sending M-Pesa Request…"
+            : `Pay ${formatKes(subtotal)} with M-Pesa`}
         </Button>
       </aside>
     </form>

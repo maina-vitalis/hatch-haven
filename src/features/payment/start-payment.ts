@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { payments } from "@/db/schema";
 
 import { requestStkPush } from "./mpesa";
+import { cancelUnpaidOrder } from "../orders/cancel-order";
 
 export async function startPaymentOrder(order: {
   id: string;
@@ -33,12 +34,16 @@ export async function startPaymentOrder(order: {
     await db.update(payments).set(ids).where(eq(payments.id, payment.id));
   } catch (error) {
     console.error("startPayment failed", error);
-    await db
-      .update(payments)
-      .set({
-        status: "failed",
-        resultDesc: "Could not send the M-Pesa request.",
-      })
-      .where(eq(payments.id, payment.id));
+    await db.transaction(async (tx) => {
+      await tx
+        .update(payments)
+        .set({
+          status: "failed",
+          resultDesc: "Could not send the M-Pesa request.",
+        })
+        .where(eq(payments.id, payment.id));
+
+      await cancelUnpaidOrder(tx, order.id);
+    });
   }
 }

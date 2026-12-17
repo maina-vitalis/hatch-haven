@@ -2,6 +2,7 @@ import "server-only";
 
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
+import { cancelUnpaidOrder } from "@/features/orders/cancel-order";
 
 import { db } from "@/db";
 import { orders, payments } from "@/db/schema";
@@ -62,6 +63,9 @@ export async function recordResult(paymentId: string, callback: Callback) {
           rawCallback: callback,
         })
         .where(eq(payments.id, paymentId));
+
+      await cancelUnpaidOrder(tx, payment.orderId);
+
       return;
     }
 
@@ -91,7 +95,7 @@ export async function recordResult(paymentId: string, callback: Callback) {
       })
       .where(eq(payments.id, paymentId));
 
-    await tx
+    const [paidOrder] = await tx
       .update(orders)
       .set({ status: "paid" })
       .where(
@@ -99,6 +103,11 @@ export async function recordResult(paymentId: string, callback: Callback) {
           eq(orders.id, payment.orderId),
           eq(orders.status, "pending_payment"),
         ),
-      );
+      )
+      .returning({ id: orders.id });
+
+    if (!paidOrder) {
+      console.error("Paid after the order was cancelled", payment.orderId);
+    }
   });
 }

@@ -8,6 +8,13 @@ export async function getMyOrder(orderNumber: string) {
 
   return db.query.orders.findFirst({
     where: { orderNumber, userId: user.id },
-    with: { items: true },
+    with: {
+      items: true,
+      payments: {
+        columns: { status: true },
+        orderBy: { createdAt: "desc" },
+        limit: 1,
+      },
+    },
   });
 }

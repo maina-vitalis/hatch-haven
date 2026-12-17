@@ -10,6 +10,11 @@ const stkPushSchema = z.object({
   CheckoutRequestID: z.string().min(1),
 });
 
+const stkQuerySchema = z.object({
+  ResultCode: z.coerce.number(),
+  ResultDesc: z.string(),
+});
+
 function env(name: string) {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is missing from .env`);
@@ -92,4 +97,33 @@ export async function requestStkPush(input: {
     merchantRequestId: result.MerchantRequestID,
     checkoutRequestId: result.CheckoutRequestID,
   };
+}
+
+export async function queryStkPush(checkoutRequestId: string) {
+  const token = await getAccessToken();
+  const shortcode = env("MPESA_SHORTCODE");
+  const timestamp = getTimestamp();
+
+  const response = await fetch(
+    `${env("MPESA_BASE_URL")}/mpesa/stkpushquery/v1/query`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        BusinessShortCode: shortcode,
+        Password: Buffer.from(
+          `${shortcode}${env("MPESA_PASSKEY")}${timestamp}`,
+        ).toString("base64"),
+        Timestamp: timestamp,
+        CheckoutRequestID: checkoutRequestId,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    },
+  );
+
+  return stkQuerySchema.parse(await readJson(response, "query"));
 }
