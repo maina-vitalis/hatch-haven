@@ -84,12 +84,17 @@ export async function placeOrder(userId: string, input: CheckoutInput) {
         totalKes: subtotalKes + shippingKes,
         reservedUntil: new Date(Date.now() + RESERVATION_MINUTES * 60_000),
       })
-      .returning({ id: orders.id, orderNumber: orders.orderNumber });
+      .returning({
+        id: orders.id,
+        orderNumber: orders.orderNumber,
+        customerPhone: orders.customerPhone,
+        totalKes: orders.totalKes,
+      });
 
     await tx
       .insert(orderItems)
       .values(lines.map((line) => ({ ...line, orderId: order.id })));
 
-    return order.orderNumber;
+    return order;
   });
 }
