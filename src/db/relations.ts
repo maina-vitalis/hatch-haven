@@ -41,4 +41,31 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.hatchingEggBatches.productId,
     }),
   },
+
+  //orders
+  orders: {
+    items: r.many.orderItems({
+      from: r.orders.id,
+      to: r.orderItems.orderId,
+    }),
+
+    payments: r.many.payments({
+      from: r.orders.id,
+      to: r.payments.orderId,
+    }),
+
+    user: r.one.user({
+      from: r.orders.userId,
+      to: r.user.id,
+      optional: false,
+    }),
+  },
+
+  orderItems: {
+    product: r.one.products({
+      from: r.orderItems.productId,
+      to: r.products.id,
+      optional: false,
+    }),
+  },
 }));
