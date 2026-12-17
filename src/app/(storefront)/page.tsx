@@ -1,20 +1,42 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { FeaturedBirds } from "@/features/catalog/components/featured-birds";
+import { CategoryTiles } from "@/features/home/components/category-tiles";
+import { Hero } from "@/features/home/components/hero";
+import { TrustStrip } from "@/features/home/components/trust-strip";
 
 export default function HomePage() {
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col items-start gap-6 px-4 py-12 lg:px-8">
-      <h1 className="type-display max-w-2xl text-balance">
-        Pedigreed birds, raised with care in Ruai
-      </h1>
-      <p className="type-body-lg max-w-xl text-muted-foreground">
-        Fancy pigeons, peafowl, and ornamental poultry, plus fertile hatching
-        eggs and the supplies we use ourselves.
-      </p>
-      <Link href="/catalog?category=bird" className={buttonVariants()}>
-        Browse Live Birds
-      </Link>
-    </section>
+    <>
+      <Hero />
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-12 lg:px-8">
+        <section className="flex flex-col gap-6">
+          <h2 className="type-headline-lg">Shop by Category</h2>
+          <CategoryTiles />
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="type-headline-lg">Available Birds</h2>
+            <Link
+              href="/catalog?category=bird"
+              className="type-label-lg text-primary hover:underline"
+            >
+              View All
+            </Link>
+          </div>
+          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+            <FeaturedBirds />
+          </Suspense>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <h2 className="type-headline-lg">Why Hatch Haven</h2>
+          <TrustStrip />
+        </section>
+      </div>
+    </>
   );
 }
