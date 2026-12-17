@@ -2,7 +2,7 @@ import { ArrowLeftIcon, BirdIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import peacock from "./../../../public/assets/peacock-auth.jpg";
+import peacock from "./../../../public/assets/parrot2.jpg";
 
 export default function AuthLayout({
   children,
@@ -11,7 +11,7 @@ export default function AuthLayout({
 }) {
   return (
     <div className="grid flex-1 grid-rows-[auto_1fr] lg:grid-cols-12 lg:grid-rows-1">
-      <aside className="relative h-56 overflow-hidden lg:col-span-7 lg:h-auto">
+      <aside className="relative h-56 overflow-hidden lg:col-span-9 lg:h-auto">
         <Image
           src={peacock}
           alt="Blue peacock with its tail feathers fanned out"
@@ -20,17 +20,7 @@ export default function AuthLayout({
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 flex flex-col justify-between bg-linear-to-t from-black/85 via-black/25 to-transparent p-6 lg:p-8">
-          <Link
-            href="/"
-            className="type-title-md flex items-center gap-2 self-start border bg-card px-4 py-1 text-card-foreground"
-          >
-            <span className="flex size-7 items-center justify-center bg-primary text-primary-foreground">
-              <BirdIcon className="size-4" />
-            </span>
-            Hatch Haven
-          </Link>
-
+        <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/85 via-black/25 to-transparent p-6 lg:p-8">
           <div className="hidden max-w-lg flex-col gap-2 text-white lg:flex">
             <p className="type-mono-sm tracking-wider uppercase">
               Ruai Aviary · Nairobi, Kenya
@@ -47,7 +37,7 @@ export default function AuthLayout({
         </div>
       </aside>
 
-      <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 lg:col-span-5 lg:p-8">
+      <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 lg:col-span-3 lg:p-8">
         <Link
           href="/"
           className="type-label-md flex items-center gap-1 self-end text-muted-foreground hover:text-primary"
