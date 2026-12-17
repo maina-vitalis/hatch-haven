@@ -43,6 +43,7 @@ export function SignInForm() {
 
     //redirect if not verified
     if (error?.code === "EMAIL_NOT_VERIFIED") {
+      setPending(false);
       router.push(
         `/verify-email?email=${encodeURIComponent(result.data.email)}`,
       );
@@ -58,6 +59,7 @@ export function SignInForm() {
       return;
     }
 
+    setPending(false);
     router.push("/");
     router.refresh();
   }

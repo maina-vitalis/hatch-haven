@@ -53,6 +53,7 @@ export function SignUpForm() {
       return;
     }
 
+    setPending(false);
     router.push(`/verify-email?email=${encodeURIComponent(result.data.email)}`);
   }
 

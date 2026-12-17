@@ -19,7 +19,7 @@ export function Hero() {
           </h1>
           <p className="type-body-lg max-w-prose text-muted-foreground">
             Ringed, vaccinated birds with a 48-hour live-arrival guarantee.
-            Delivered in ventilated crates across Nairobi, or collected from our
+            Delivered in ventilated crates across Kenya, or collected from our
             farm in Ruai.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">

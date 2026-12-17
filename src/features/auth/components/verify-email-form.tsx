@@ -45,6 +45,7 @@ export function VerifyEmailForm() {
       return;
     }
 
+    setPending(false);
     router.push("/");
     router.refresh();
   }

@@ -68,6 +68,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
             productId: product.id,
             slug: product.slug,
             name: product.name,
+            image: product.images[0],
             priceKes: product.priceKes,
             minQuantity: eggs?.minOrderEggs ?? 1,
             maxQuantity: product.stockQty,
@@ -87,7 +88,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         <div className="border bg-card p-4">
           <h2 className="type-title-md">Delivery &amp; Pickup</h2>
           <p className="type-body-md mt-1 text-muted-foreground">
-            Same-day crate delivery in Nairobi, or free pickup at our farm in
+            Countrywide crate delivery, or free pickup at our farm in
             Ruai, where you can inspect your order before you take it home.
           </p>
         </div>

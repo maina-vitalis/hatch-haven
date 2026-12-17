@@ -5,6 +5,8 @@ export type CartItem = {
   productId: string;
   slug: string;
   name: string;
+  // Optional: carts saved before photos were added do not have it.
+  image?: string;
   priceKes: number;
   quantity: number;
   minQuantity: number;
