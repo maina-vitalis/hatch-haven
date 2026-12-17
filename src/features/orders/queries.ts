@@ -1,7 +1,7 @@
 import "server-only";
 
 import { db } from "@/db";
-import { requireUser } from "@/features/auth/guard";
+import { requireAdmin, requireUser } from "@/features/auth/guard";
 
 export async function getMyOrder(orderNumber: string) {
   const user = await requireUser();
@@ -12,6 +12,41 @@ export async function getMyOrder(orderNumber: string) {
       items: true,
       payments: {
         columns: { status: true },
+        orderBy: { createdAt: "desc" },
+        limit: 1,
+      },
+    },
+  });
+}
+
+export async function getMyOrders() {
+  const user = await requireUser();
+
+  return db.query.orders.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    limit: 50,
+    with: {
+      items: { with: { product: { columns: { images: true } } } },
+      payments: {
+        columns: { mpesaReceiptNumber: true },
+        where: { status: "success" },
+        limit: 1,
+      },
+    },
+  });
+}
+
+export async function getAllOrders() {
+  await requireAdmin();
+
+  return db.query.orders.findMany({
+    orderBy: { createdAt: "desc" },
+    limit: 100,
+    with: {
+      items: true,
+      payments: {
+        columns: { status: true, mpesaReceiptNumber: true, resultDesc: true },
         orderBy: { createdAt: "desc" },
         limit: 1,
       },

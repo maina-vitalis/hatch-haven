@@ -9,3 +9,9 @@ export const orderStatusLabels = {
   completed: "Completed",
   cancelled: "Cancelled",
 };
+
+export const nextOrderStatus = {
+  paid: "preparing",
+  preparing: "dispatched",
+  dispatched: "completed",
+} as const;
