@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "@/db";
 import { CatalogFilters } from "./schema";
 import { cache } from "react";
+import { requireAdmin } from "../auth/guard";
 
 const sortOrders = {
   newest: { createdAt: "desc" },
@@ -47,5 +48,15 @@ export function getFeaturedBirds() {
     with: { birdDetails: true, hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: 3,
+  });
+}
+
+// Includes hidden and sold out products, so only admins may use it.
+export async function getAllProducts() {
+  await requireAdmin();
+
+  return db.query.products.findMany({
+    with: { birdDetails: true, hatchingEggBatch: true },
+    orderBy: { createdAt: "desc" },
   });
 }
