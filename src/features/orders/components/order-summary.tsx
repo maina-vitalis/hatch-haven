@@ -1,9 +1,9 @@
 import { formatKes } from "@/lib/format";
 
-import { orderStatusLabels } from "../constants";
 import type { getMyOrder } from "../queries";
 import { PaymentWatcher } from "./payment-watcher";
 import { RetryButton } from "./retry-button";
+import { OrderStatus } from "./order-status";
 
 type Order = NonNullable<Awaited<ReturnType<typeof getMyOrder>>>;
 
@@ -14,7 +14,7 @@ export function OrderSummary({ order }: { order: Order }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="type-headline-md">Order {order.orderNumber}</h1>
         <span className="type-label-md bg-warning-muted px-2 py-1 text-warning-muted-foreground">
-          {orderStatusLabels[order.status]}
+          <OrderStatus status={order.status} />{" "}
         </span>
       </div>
 

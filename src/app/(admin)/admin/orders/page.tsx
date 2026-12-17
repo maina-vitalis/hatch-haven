@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: "Orders | Hatch Haven Admin" };
 
 export default function AdminOrdersPage() {
   return (
-    <main className="flex w-full flex-col gap-6 p-4 sm:p-6 lg:p-8">
+    <div className="flex w-full flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <h1 className="type-headline-lg">Orders</h1>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <Orders />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

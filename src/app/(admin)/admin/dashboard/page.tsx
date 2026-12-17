@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
+    <div className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
       <Suspense fallback={<Skeleton className="h-12 w-72" />}>
         <Welcome />
       </Suspense>
-    </main>
+    </div>
   );
 }
 
