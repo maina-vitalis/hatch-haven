@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 import type { CatalogProduct } from "../queries";
 import { ProductSpecs } from "./product-specs";
+import { AddToCartButton } from "@/features/cart/components/add-to-cart-button";
 
 export function ProductDetail({ product }: { product: CatalogProduct }) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
@@ -62,6 +63,16 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         </p>
 
         <ProductSpecs product={product} />
+        <AddToCartButton
+          item={{
+            productId: product.id,
+            slug: product.slug,
+            name: product.name,
+            priceKes: product.priceKes,
+            minQuantity: eggs?.minOrderEggs ?? 1,
+            maxQuantity: product.stockQty,
+          }}
+        />
 
         <a
           href={whatsappUrl}

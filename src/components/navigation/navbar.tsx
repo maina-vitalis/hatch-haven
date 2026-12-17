@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { UserMenu } from "@/features/auth/components/user-menu";
 import { navLinks } from "@/lib/nav-links";
 import { MobileNav } from "./mobile-nav";
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
 
 export function Navbar() {
   return (
@@ -38,6 +39,7 @@ export function Navbar() {
           <Suspense fallback={<Skeleton className="size-8" />}>
             <UserMenu />
           </Suspense>
+          <CartDrawer />
         </div>
       </div>
     </header>
