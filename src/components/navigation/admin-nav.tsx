@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BirdIcon, LayoutDashboardIcon, ReceiptTextIcon } from "lucide-react";
+import {
+  BirdIcon,
+  LayoutDashboardIcon,
+  NewspaperIcon,
+  ReceiptTextIcon,
+} from "lucide-react";
 
 import {
   SidebarMenu,
@@ -16,6 +21,7 @@ const links = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboardIcon },
   { href: "/admin/orders", label: "Orders", icon: ReceiptTextIcon },
   { href: "/admin/products", label: "Products", icon: BirdIcon },
+  { href: "/admin/blog", label: "Blog", icon: NewspaperIcon },
 ];
 
 export function AdminNav() {

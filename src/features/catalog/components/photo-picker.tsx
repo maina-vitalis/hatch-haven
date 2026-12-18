@@ -58,6 +58,9 @@ type Props = {
   setPhotos: Dispatch<SetStateAction<string[]>>;
   uploading: boolean;
   setUploading: (uploading: boolean) => void;
+  max?: number;
+  label?: string;
+  hint?: string;
 };
 
 export function PhotoPicker({
@@ -65,6 +68,9 @@ export function PhotoPicker({
   setPhotos,
   uploading,
   setUploading,
+  max = MAX_PHOTOS,
+  label = "Photos",
+  hint = "The first photo is the main one in the store.",
 }: Props) {
   const [error, setError] = useState("");
 
@@ -73,8 +79,8 @@ export function PhotoPicker({
     const files = [...(input.files ?? [])];
     input.value = "";
 
-    if (photos.length + files.length > MAX_PHOTOS) {
-      setError(`Use up to ${MAX_PHOTOS} photos.`);
+    if (photos.length + files.length > max) {
+      setError(max === 1 ? "Choose one photo." : `Use up to ${max} photos.`);
       return;
     }
 
@@ -96,7 +102,7 @@ export function PhotoPicker({
 
   return (
     <Field data-invalid={!!error}>
-      <FieldLabel htmlFor="photos">Photos</FieldLabel>
+      <FieldLabel htmlFor="photos">{label}</FieldLabel>
       {photos.length > 0 && (
         <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {photos.map((url, index) => (
@@ -128,15 +134,13 @@ export function PhotoPicker({
         id="photos"
         type="file"
         accept="image/jpeg,image/png,image/webp"
-        multiple
-        disabled={uploading || photos.length >= MAX_PHOTOS}
+        multiple={max > 1}
+        disabled={uploading || photos.length >= max}
         onChange={handleChange}
         className="h-10"
       />
       <p role="status" className="type-body-sm text-muted-foreground">
-        {uploading
-          ? "Uploading…"
-          : "The first photo is the main one in the store."}
+        {uploading ? "Uploading…" : hint}
       </p>
       {error && (
         <p role="alert" className="type-body-sm text-destructive">
