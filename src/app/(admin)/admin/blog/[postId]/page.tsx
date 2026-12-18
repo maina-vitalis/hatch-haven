@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PostForm } from "@/features/blog/components/post-form";
 import { getPostForEdit } from "@/features/blog/queries";
 
-export const metadata: Metadata = { title: "Edit Post | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Edit Post" };
 
 type Props = { params: Promise<{ postId: string }> };
 

@@ -6,7 +6,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { OrderSummary } from "@/features/orders/components/order-summary";
 import { getMyOrder } from "@/features/orders/queries";
 
-export const metadata: Metadata = { title: "Your Order | Hatch Haven" };
+export const metadata: Metadata = {
+  title: "Your Order",
+  robots: { index: false, follow: false },
+};
 
 type Props = { params: Promise<{ orderNumber: string }> };
 

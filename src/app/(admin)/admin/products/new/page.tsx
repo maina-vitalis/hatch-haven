@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireAdmin } from "@/features/auth/guard";
 import { ProductForm } from "@/features/catalog/components/product-form";
 
-export const metadata: Metadata = { title: "Add Product | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Add Product" };
 
 export default function NewProductPage() {
   return (

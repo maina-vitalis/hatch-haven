@@ -7,7 +7,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { OrderCard } from "@/features/orders/components/order-card";
 import { getMyOrders } from "@/features/orders/queries";
 
-export const metadata: Metadata = { title: "My Orders | Hatch Haven" };
+export const metadata: Metadata = {
+  title: "My Orders",
+  robots: { index: false, follow: false },
+};
 
 export default function OrdersPage() {
   return (

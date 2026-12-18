@@ -11,7 +11,6 @@ import { getCatalogProducts } from "@/features/catalog/queries";
 import { catalogFilterSchema } from "@/features/catalog/schema";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Catalog | Hatch Haven" };
 
 const headings = {
   bird: {
@@ -31,6 +30,26 @@ const headings = {
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const { category } = catalogFilterSchema.parse(await searchParams);
+  const { title, intro } = headings[category];
+
+  return {
+    title,
+    description: intro,
+    // Filtered and sorted views all count as the one category page.
+    alternates: { canonical: `/catalog?category=${category}` },
+    openGraph: {
+      title,
+      description: intro,
+      url: `/catalog?category=${category}`,
+      images: ["/logo.png"],
+    },
+  };
+}
 
 export default function CatalogPage({ searchParams }: Props) {
   return (

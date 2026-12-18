@@ -75,6 +75,24 @@ export function getFeaturedBirds() {
   });
 }
 
+// Every live product, for the sitemap and llms.txt.
+export function getSitemapProducts() {
+  return db.query.products.findMany({
+    where: { isPublished: true },
+    columns: {
+      slug: true,
+      name: true,
+      category: true,
+      description: true,
+      priceKes: true,
+      stockQty: true,
+      images: true,
+      updatedAt: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+}
+
 // The newest egg batches in stock, for the home page.
 export function getLatestEggBatches() {
   return db.query.products.findMany({

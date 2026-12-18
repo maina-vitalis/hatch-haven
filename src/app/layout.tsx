@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
+import { isIndexable, siteDescription, siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -21,9 +24,21 @@ const jetbrains = JetBrains_Mono({
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: "Hatch Haven",
-  description:
-    "Pedigreed birds, fertile hatching eggs, and aviary supplies from Nanyuki, Laikipia County.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${site.name} | Fancy Birds & Hatching Eggs in Kenya`,
+    template: `%s | ${site.name}`,
+  },
+  description: siteDescription,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_KE",
+    images: [{ url: "/logo.png", alt: site.name }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: isIndexable ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

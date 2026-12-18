@@ -1,16 +1,23 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import { Skeleton } from "@/components/ui/skeleton";
+import { businessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { FeaturedBirds } from "@/features/catalog/components/featured-birds";
 import { EggClutches } from "@/features/home/components/egg-clutches";
 import { CategoryTiles } from "@/features/home/components/category-tiles";
 import { Hero } from "@/features/home/components/hero";
 import { TrustStrip } from "@/features/home/components/trust-strip";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={businessJsonLd} />
+      <JsonLd data={websiteJsonLd} />
       <Hero />
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-12 lg:px-8">
         <section className="flex flex-col gap-6">

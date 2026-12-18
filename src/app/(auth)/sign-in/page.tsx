@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { KeepNextLink } from "@/features/auth/components/keep-next-link";
 
 export const metadata: Metadata = {
-  title: "Sign In | Hatch Haven",
+  title: "Sign In",
 };
 
 export default function SignInPage() {

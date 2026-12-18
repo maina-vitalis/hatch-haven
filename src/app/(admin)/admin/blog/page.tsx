@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AdminPostsTable } from "@/features/blog/components/admin-posts-table";
 import { getAllPosts } from "@/features/blog/queries";
 
-export const metadata: Metadata = { title: "Blog | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Blog" };
 
 export default function AdminBlogPage() {
   return (

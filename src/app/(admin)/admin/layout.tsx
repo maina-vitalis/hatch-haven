@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { StoreIcon } from "lucide-react";
@@ -12,6 +13,11 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserMenu } from "@/features/auth/components/user-menu";
+
+export const metadata: Metadata = {
+  title: { template: "%s | Hatch Haven Admin", default: "Hatch Haven Admin" },
+  robots: { index: false, follow: false },
+};
 
 export default function AdminLayout({
   children,

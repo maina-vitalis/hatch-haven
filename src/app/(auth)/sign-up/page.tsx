@@ -6,7 +6,7 @@ import { SignUpForm } from "@/features/auth/components/sign-up-form";
 import { KeepNextLink } from "@/features/auth/components/keep-next-link";
 
 export const metadata: Metadata = {
-  title: "Create Account | Hatch Haven",
+  title: "Create Account",
 };
 
 export default function SignUpPage() {

@@ -7,7 +7,10 @@ import { notFound } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getPostBySlug } from "@/features/blog/queries";
 import { formatDate } from "@/lib/format";
+import { JsonLd } from "@/components/json-ld";
 import { sanitizeRichText } from "@/lib/sanitize-rich-text";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,13 +18,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
-  if (!post) return { title: "Not Found | Hatch Haven" };
+  if (!post) return { title: "Not Found", robots: { index: false } };
 
   return {
-    title: `${post.title} | Hatch Haven`,
+    title: `${post.title}`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      url: `/blog/${post.slug}`,
+      siteName: site.name,
+      locale: "en_KE",
       title: post.title,
       description: post.excerpt,
       publishedTime: post.publishedAt?.toISOString(),
@@ -86,6 +93,21 @@ async function Post({ params }: Props) {
         className="rich-text type-body-lg"
         // Cleaned by sanitizeRichText, so only safe formatting is left.
         dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
+      />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          image: post.coverImage ? [post.coverImage] : undefined,
+          datePublished: post.publishedAt?.toISOString(),
+          dateModified: post.updatedAt.toISOString(),
+          url: absoluteUrl(`/blog/${post.slug}`),
+          author: { "@id": `${siteUrl}/#business` },
+          publisher: { "@id": `${siteUrl}/#business` },
+        }}
       />
     </article>
   );

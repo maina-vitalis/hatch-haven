@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ProductForm } from "@/features/catalog/components/product-form";
 import { getProductForEdit } from "@/features/catalog/queries";
 
-export const metadata: Metadata = { title: "Edit Product | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Edit Product" };
 
 type Props = { params: Promise<{ productId: string }> };
 

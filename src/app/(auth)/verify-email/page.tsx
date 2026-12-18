@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { VerifyEmailForm } from "@/features/auth/components/verify-email-form";
 
 export const metadata: Metadata = {
-  title: "Verify Email | Hatch Haven",
+  title: "Verify Email",
 };
 
 export default function VerifyEmailPage() {

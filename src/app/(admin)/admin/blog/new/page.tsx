@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireAdmin } from "@/features/auth/guard";
 import { PostForm } from "@/features/blog/components/post-form";
 
-export const metadata: Metadata = { title: "New Post | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "New Post" };
 
 export default function NewPostPage() {
   return (

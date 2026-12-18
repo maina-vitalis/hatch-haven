@@ -6,7 +6,8 @@ import { PostCard } from "@/features/blog/components/post-card";
 import { getPublishedPosts } from "@/features/blog/queries";
 
 export const metadata: Metadata = {
-  title: "Blog | Hatch Haven",
+  title: "Blog",
+  alternates: { canonical: "/blog" },
   description:
     "Notes from the farm: breeding, hatching and caring for your birds.",
 };

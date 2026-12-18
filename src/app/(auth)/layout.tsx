@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowLeftIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +6,9 @@ import React from "react";
 
 import { site } from "@/lib/site";
 import peacock from "./../../../public/assets/parrot2.jpg";
+
+// Sign-in pages have nothing to find in search.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function AuthLayout({
   children,

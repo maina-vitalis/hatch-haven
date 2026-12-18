@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AdminOrdersTable } from "@/features/orders/components/admin-orders-table";
 import { getAllOrders } from "@/features/orders/queries";
 
-export const metadata: Metadata = { title: "Orders | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Orders" };
 
 export default function AdminOrdersPage() {
   return (

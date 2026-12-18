@@ -4,7 +4,7 @@ import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-f
 import { KeepNextLink } from "@/features/auth/components/keep-next-link";
 
 export const metadata: Metadata = {
-  title: "Reset Password | Hatch Haven",
+  title: "Reset Password",
 };
 
 export default function ForgotPasswordPage() {

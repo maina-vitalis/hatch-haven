@@ -6,7 +6,11 @@ import { notFound } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductDetail } from "@/features/catalog/components/product-detail";
 import { getProductBySlug } from "@/features/catalog/queries";
+import { JsonLd } from "@/components/json-ld";
+import { categoryLabels } from "@/features/catalog/labels";
 import { toSummary } from "@/lib/rich-text";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,9 +18,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
+  if (!product) return { title: "Not Found", robots: { index: false } };
+
+  const description = toSummary(product.description);
+  const url = `/catalog/${product.slug}`;
+
   return {
-    title: `${product?.name ?? "Not Found"} | Hatch Haven`,
-    description: product && toSummary(product.description),
+    title: product.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: product.name,
+      description,
+      url,
+      // A page's openGraph replaces the site-wide one, so fall back to the logo.
+      images: product.images.slice(0, 1).concat("/logo.png").slice(0, 1),
+    },
   };
 }
 
@@ -45,6 +62,29 @@ async function Product({ params }: Props) {
         ← Back to Catalog
       </Link>
       <ProductDetail product={product} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: toSummary(product.description, 500),
+          image: product.images.map(absoluteUrl),
+          sku: product.sku,
+          category: categoryLabels[product.category],
+          brand: { "@type": "Brand", name: site.name },
+          offers: {
+            "@type": "Offer",
+            url: absoluteUrl(`/catalog/${product.slug}`),
+            priceCurrency: "KES",
+            price: product.priceKes,
+            availability:
+              product.stockQty > 0
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock",
+            seller: { "@id": `${siteUrl}/#business` },
+          },
+        }}
+      />
     </div>
   );
 }

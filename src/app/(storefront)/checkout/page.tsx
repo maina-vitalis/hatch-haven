@@ -5,7 +5,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireUser } from "@/features/auth/guard";
 import { CheckoutForm } from "@/features/orders/components/checkout-form";
 
-export const metadata: Metadata = { title: "Checkout | Hatch Haven" };
+export const metadata: Metadata = {
+  title: "Checkout",
+  robots: { index: false, follow: false },
+};
 
 export default function CheckoutPage() {
   return (

@@ -6,7 +6,7 @@ import { DashboardView } from "@/features/dashboard/components/dashboard-view";
 import { getDashboard, getMonthlyRevenue } from "@/features/dashboard/queries";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Hatch Haven Admin",
+  title: "Dashboard",
 };
 
 export default function DashboardPage() {

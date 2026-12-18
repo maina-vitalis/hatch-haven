@@ -7,7 +7,7 @@ import { getAllProducts } from "@/features/catalog/queries";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Products | Hatch Haven Admin" };
+export const metadata: Metadata = { title: "Products" };
 
 export default function AdminProductsPage() {
   return (
