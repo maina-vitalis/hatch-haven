@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { DashboardView } from "@/features/dashboard/components/dashboard-view";
-import { getDashboard } from "@/features/dashboard/queries";
+import { getDashboard, getMonthlyRevenue } from "@/features/dashboard/queries";
 
 export const metadata: Metadata = {
   title: "Dashboard | Hatch Haven Admin",
@@ -21,5 +21,9 @@ export default function DashboardPage() {
 }
 
 async function Dashboard() {
-  return <DashboardView data={await getDashboard()} />;
+  const [data, revenue] = await Promise.all([
+    getDashboard(),
+    getMonthlyRevenue(),
+  ]);
+  return <DashboardView data={data} revenue={revenue} />;
 }

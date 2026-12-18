@@ -86,3 +86,33 @@ export async function getDashboard() {
 }
 
 export type Dashboard = Awaited<ReturnType<typeof getDashboard>>;
+
+// One row for each of the last 6 months, including months with no sales.
+export async function getMonthlyRevenue() {
+  await requireAdmin();
+
+  const result = await db.execute<{ month: string; totalKes: string }>(
+    sql`select
+          to_char(month, 'YYYY-MM') as "month",
+          coalesce(sum(${payments.amountKes}), 0) as "totalKes"
+        from generate_series(
+          date_trunc('month', now() at time zone 'Africa/Nairobi') - interval '5 months',
+          date_trunc('month', now() at time zone 'Africa/Nairobi'),
+          interval '1 month'
+    ) as month
+      left join ${payments}
+        on ${payments.status} = 'success'
+        and ${payments.paidAt} at time zone 'Africa/Nairobi' >= month
+        and ${payments.paidAt} at time zone 'Africa/Nairobi' < month + interval '1 month'
+      group by month
+      order by month
+    `,
+  );
+
+  return result.rows.map((row) => ({
+    month: row.month,
+    totalKes: Number(row.totalKes),
+  }));
+}
+
+export type MonthlyRevenue = Awaited<ReturnType<typeof getMonthlyRevenue>>;

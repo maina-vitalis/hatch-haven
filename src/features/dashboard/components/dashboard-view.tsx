@@ -4,7 +4,8 @@ import { OrderStatus } from "@/features/orders/components/order-status";
 import { formatDate, formatKes } from "@/lib/format";
 
 import { StatCard } from "./stat-card";
-import { Dashboard } from "../queries";
+import type { Dashboard, MonthlyRevenue } from "../queries";
+import { RevenueChart } from "./revenue-chart";
 
 function compare(thisMonth: number, lastMonth: number) {
   if (lastMonth === 0) return "No sales last month to compare";
@@ -13,7 +14,9 @@ function compare(thisMonth: number, lastMonth: number) {
   return `${change >= 0 ? "+" : ""}${change}% on last month`;
 }
 
-export function DashboardView({ data }: { data: Dashboard }) {
+type Props = { data: Dashboard; revenue: MonthlyRevenue };
+
+export function DashboardView({ data, revenue }: Props) {
   return (
     <div className="flex flex-col gap-8">
       <section
@@ -40,6 +43,14 @@ export function DashboardView({ data }: { data: Dashboard }) {
           value={String(data.birdsAvailable)}
           note="In the store and in stock"
         />
+      </section>
+
+      <section className="flex flex-col gap-1 border bg-card p-6">
+        <h2 className="type-title-lg">Money Paid by Month</h2>
+        <p className="type-body-sm text-muted-foreground">
+          M-Pesa payments received over the last 6 months
+        </p>
+        <RevenueChart data={revenue} />
       </section>
 
       <div className="grid items-start gap-8 lg:grid-cols-3">
