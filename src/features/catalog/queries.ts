@@ -10,16 +10,40 @@ const sortOrders = {
   price_desc: { priceKes: "desc" },
 } as const;
 
-export function getCatalogProducts({
-  category,
-  species,
-  sort,
-}: CatalogFilters) {
+// This Drizzle version throws on undefined filter values, so only add the
+// limits that are set.
+function priceFilter(minPrice?: number, maxPrice?: number) {
+  if (!minPrice && !maxPrice) return {};
+
+  return {
+    priceKes: {
+      ...(minPrice && { gte: minPrice }),
+      ...(maxPrice && { lte: maxPrice }),
+    },
+  };
+}
+
+// Species and sex only apply to birds. Same rule: no undefined values.
+function birdFilter({ category, species, sex }: CatalogFilters) {
+  if (category !== "bird" || (!species && !sex)) return {};
+
+  return {
+    birdDetails: {
+      ...(species && { species }),
+      ...(sex && { sex }),
+    },
+  };
+}
+
+export function getCatalogProducts(filters: CatalogFilters) {
+  const { category, sort, minPrice, maxPrice } = filters;
+
   return db.query.products.findMany({
     where: {
       isPublished: true,
       category,
-      ...(category === "bird" && species && { birdDetails: { species } }),
+      ...birdFilter(filters),
+      ...priceFilter(minPrice, maxPrice),
     },
     with: {
       birdDetails: true,
@@ -48,6 +72,16 @@ export function getFeaturedBirds() {
     with: { birdDetails: true, hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: 3,
+  });
+}
+
+// The newest egg batches in stock, for the home page.
+export function getLatestEggBatches() {
+  return db.query.products.findMany({
+    where: { isPublished: true, category: "hatching_egg", stockQty: { gt: 0 } },
+    with: { hatchingEggBatch: true },
+    orderBy: { createdAt: "desc" },
+    limit: 2,
   });
 }
 

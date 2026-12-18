@@ -1,8 +1,13 @@
+import Form from "next/form";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { formatKes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-import type { CatalogFilters as Filters } from "./../schema";
+import { sexLabels } from "../labels";
+import type { CatalogFilters as Filters } from "../schema";
 
 const speciesOptions = [
   { value: undefined, label: "All Birds" },
@@ -19,9 +24,34 @@ const sortOptions = [
   { value: "price_desc", label: "Price: High to Low" },
 ] as const;
 
-function catalogHref({ category, species, sort }: Filters) {
+const sexOptions = [
+  { value: undefined, label: "Any Sex" },
+  ...Object.entries(sexLabels).map(([value, label]) => ({
+    value: value as keyof typeof sexLabels,
+    label,
+  })),
+];
+
+const pricePresets = [
+  { label: "Any Price", minPrice: undefined, maxPrice: undefined },
+  { label: "Under KES 10,000", minPrice: undefined, maxPrice: 10_000 },
+  { label: "KES 10,000–25,000", minPrice: 10_000, maxPrice: 25_000 },
+  { label: "Over KES 25,000", minPrice: 25_000, maxPrice: undefined },
+];
+
+function catalogHref({
+  category,
+  species,
+  sex,
+  sort,
+  minPrice,
+  maxPrice,
+}: Filters) {
   const params = new URLSearchParams({ category });
   if (species) params.set("species", species);
+  if (sex) params.set("sex", sex);
+  if (minPrice) params.set("minPrice", String(minPrice));
+  if (maxPrice) params.set("maxPrice", String(maxPrice));
   if (sort !== "newest") params.set("sort", sort);
   return `/catalog?${params}`;
 }
@@ -45,6 +75,36 @@ export function CatalogFilters({ filters }: { filters: Filters }) {
           ))}
         </FilterGroup>
       )}
+
+      {filters.category === "bird" && (
+        <FilterGroup title="Sex">
+          {sexOptions.map(({ value, label }) => (
+            <FilterLink
+              key={label}
+              href={catalogHref({ ...filters, sex: value })}
+              active={filters.sex === value}
+            >
+              {label}
+            </FilterLink>
+          ))}
+        </FilterGroup>
+      )}
+
+      <FilterGroup title="Price (KES)">
+        <PriceForm filters={filters} />
+        {filters.category === "bird" &&
+          pricePresets.map(({ label, minPrice, maxPrice }) => (
+            <FilterLink
+              key={label}
+              href={catalogHref({ ...filters, minPrice, maxPrice })}
+              active={
+                filters.minPrice === minPrice && filters.maxPrice === maxPrice
+              }
+            >
+              {label}
+            </FilterLink>
+          ))}
+      </FilterGroup>
 
       <FilterGroup title="Sort By">
         {sortOptions.map(({ value, label }) => (
@@ -98,5 +158,137 @@ function FilterLink({
     >
       {children}
     </Link>
+  );
+}
+
+// A plain GET form, so it puts minPrice and maxPrice in the URL like the links.
+function PriceForm({ filters }: { filters: Filters }) {
+  return (
+    <Form
+      // A fresh form when a preset link changes the price.
+      key={`${filters.minPrice}-${filters.maxPrice}`}
+      action="/catalog"
+      scroll={false}
+      className="flex w-full flex-col gap-2"
+    >
+      <input type="hidden" name="category" value={filters.category} />
+      {filters.species && (
+        <input type="hidden" name="species" value={filters.species} />
+      )}
+      {filters.sex && <input type="hidden" name="sex" value={filters.sex} />}
+      {filters.sort !== "newest" && (
+        <input type="hidden" name="sort" value={filters.sort} />
+      )}
+      <div className="flex gap-2">
+        <Input
+          type="number"
+          name="minPrice"
+          min={1}
+          inputMode="numeric"
+          placeholder="Min"
+          aria-label="Minimum price in KES"
+          defaultValue={filters.minPrice}
+          className="h-9"
+        />
+        <Input
+          type="number"
+          name="maxPrice"
+          min={1}
+          inputMode="numeric"
+          placeholder="Max"
+          aria-label="Maximum price in KES"
+          defaultValue={filters.maxPrice}
+          className="h-9"
+        />
+      </div>
+      <Button type="submit" variant="outline" className="h-9">
+        Apply
+      </Button>
+    </Form>
+  );
+}
+
+function priceLabel(minPrice?: number, maxPrice?: number) {
+  const preset = pricePresets.find(
+    (option) => option.minPrice === minPrice && option.maxPrice === maxPrice,
+  );
+  if (preset) return preset.label;
+  if (minPrice && maxPrice) {
+    return `${formatKes(minPrice)}–${formatKes(maxPrice).replace("KES ", "")}`;
+  }
+  return minPrice
+    ? `From ${formatKes(minPrice)}`
+    : `Up to ${formatKes(maxPrice!)}`;
+}
+
+const nouns = {
+  bird: ["bird", "birds"],
+  hatching_egg: ["egg batch", "egg batches"],
+  supply: ["item", "items"],
+} as const;
+
+// The bar above the grid: how many results, and a chip for each filter that
+// is on. Each chip is a link to the same page without that filter.
+export function ActiveFilters({
+  filters,
+  count,
+}: {
+  filters: Filters;
+  count: number;
+}) {
+  const { category, species, sex, minPrice, maxPrice, sort } = filters;
+  const isBird = category === "bird";
+
+  const chips = [
+    isBird &&
+      species && {
+        label: speciesOptions.find((option) => option.value === species)
+          ?.label,
+        href: catalogHref({ ...filters, species: undefined }),
+      },
+    isBird &&
+      sex && {
+        label: sexLabels[sex],
+        href: catalogHref({ ...filters, sex: undefined }),
+      },
+    (minPrice || maxPrice) && {
+      label: priceLabel(minPrice, maxPrice),
+      href: catalogHref({
+        ...filters,
+        minPrice: undefined,
+        maxPrice: undefined,
+      }),
+    },
+  ].filter((chip) => !!chip);
+
+  const [one, many] = nouns[category];
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 border bg-card p-4 shadow-sm">
+      <span className="type-mono-md tabular-nums">
+        Showing {count} {count === 1 ? one : many}
+      </span>
+      {chips.map((chip) => (
+        <Link
+          key={chip.label}
+          href={chip.href}
+          scroll={false}
+          aria-label={`Remove filter: ${chip.label}`}
+          className="type-label-md inline-flex items-center gap-1 bg-primary-muted px-2 py-1 text-primary-muted-foreground hover:bg-primary hover:text-primary-foreground"
+        >
+          {chip.label}
+          <span aria-hidden="true">×</span>
+        </Link>
+      ))}
+      {chips.length > 0 && (
+        <Link
+          href={catalogHref({ category, sort })}
+          scroll={false}
+          className="type-label-md text-muted-foreground underline hover:text-primary"
+        >
+          Clear All
+        </Link>
+      )}
+    </div>
   );
 }

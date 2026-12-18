@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { FeaturedBirds } from "@/features/catalog/components/featured-birds";
+import { EggClutches } from "@/features/home/components/egg-clutches";
 import { CategoryTiles } from "@/features/home/components/category-tiles";
 import { Hero } from "@/features/home/components/hero";
 import { TrustStrip } from "@/features/home/components/trust-strip";
@@ -31,6 +32,10 @@ export default function HomePage() {
             <FeaturedBirds />
           </Suspense>
         </section>
+
+        <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+          <EggClutches />
+        </Suspense>
 
         <section className="flex flex-col gap-6">
           <h2 className="type-headline-lg">Why Hatch Haven</h2>
