@@ -1,12 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { StoreIcon } from "lucide-react";
 
 import { BrandMark } from "@/components/brand-mark";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -52,16 +50,6 @@ export function AdminSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="View Store" render={<Link href="/" />}>
-              <StoreIcon />
-              <span>View Store</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );
