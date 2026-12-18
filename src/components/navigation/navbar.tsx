@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { BirdIcon } from "lucide-react";
 
+import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserMenu } from "@/features/auth/components/user-menu";
@@ -16,9 +16,7 @@ export function Navbar() {
         <MobileNav />
 
         <Link href="/" className="type-title-md flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center bg-primary text-primary-foreground">
-            <BirdIcon className="size-4" />
-          </span>
+          <BrandMark />
           Hatch Haven
         </Link>
 

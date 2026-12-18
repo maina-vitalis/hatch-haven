@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { BirdIcon } from "lucide-react";
@@ -27,7 +28,7 @@ export function OrderCard({ order }: { order: Order }) {
             {formatDate(order.createdAt)} ·{" "}
             {order.deliveryMethod === "courier"
               ? `Delivery to ${order.deliveryTown}`
-              : "Farm pickup in Ruai"}
+              : site.pickup}
           </p>
           {receipt && (
             <p className="type-body-sm text-muted-foreground">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BirdIcon, MessageCircleIcon } from "lucide-react";
+import { site } from "@/lib/site";
 
 import { buttonVariants } from "@/components/ui/button";
 import { formatKes } from "@/lib/format";
@@ -88,8 +89,9 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
         <div className="border bg-card p-4">
           <h2 className="type-title-md">Delivery &amp; Pickup</h2>
           <p className="type-body-md mt-1 text-muted-foreground">
-            Countrywide crate delivery, or free pickup at our farm in
-            Ruai, where you can inspect your order before you take it home.
+            Countrywide crate delivery, or free pickup at our farm in{" "}
+            {site.town}, where you can inspect your order before you take it
+            home.
           </p>
         </div>
       </div>

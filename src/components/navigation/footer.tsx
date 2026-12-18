@@ -1,9 +1,39 @@
+import { site } from "@/lib/site";
+
 export function Footer() {
   return (
     <footer className="border-t">
-      <div className="type-body-sm mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-6 text-muted-foreground sm:flex-row sm:justify-between lg:px-8">
-        <p>Hatch Haven Acres · Kangundo Road, Ruai, Nairobi</p>
-        <p>48-Hour Live-Arrival Guarantee</p>
+      <div className="type-body-sm mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 text-muted-foreground sm:flex-row sm:justify-between lg:px-8">
+        <div className="flex flex-col gap-1">
+          <p>
+            {site.name} · {site.location}
+          </p>
+          <p>{site.hours}</p>
+          <p>48-Hour Live-Arrival Guarantee</p>
+          <a
+            href={`tel:${site.phone.replaceAll(" ", "")}`}
+            className="hover:text-primary"
+          >
+            {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} className="hover:text-primary">
+            {site.email}
+          </a>
+        </div>
+        <ul className="flex gap-4">
+          {site.social.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

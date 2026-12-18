@@ -1,20 +1,17 @@
-import {
-  BadgeCheckIcon,
-  SmartphoneIcon,
-  SyringeIcon,
-  TruckIcon,
-} from "lucide-react";
+import { MapPinIcon, PackageIcon, SmartphoneIcon, TruckIcon } from "lucide-react";
+
+import { site } from "@/lib/site";
 
 const reasons = [
   {
-    title: "Ringed Birds",
-    text: "Adult birds carry a ring ID you can check on arrival.",
-    icon: BadgeCheckIcon,
+    title: "Countrywide Delivery",
+    text: "Crated delivery across Kenya. We agree the price with you by phone.",
+    icon: PackageIcon,
   },
   {
-    title: "Vaccination Records",
-    text: "See each bird's vaccination notes before you buy.",
-    icon: SyringeIcon,
+    title: "Free Farm Pickup",
+    text: `Collect your order in ${site.town} and see it before you take it home.`,
+    icon: MapPinIcon,
   },
   {
     title: "Live-Arrival Guarantee",

@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import { formatKes } from "@/lib/format";
 
 import type { getMyOrder } from "../queries";
@@ -71,7 +72,7 @@ export function OrderSummary({ order }: { order: Order }) {
         <span>
           {order.deliveryMethod === "courier"
             ? `Delivery to ${order.deliveryTown}`
-            : "Farm pickup in Ruai"}
+            : site.pickup}
         </span>
         <span className="type-mono-sm">
           {order.deliveryMethod === "courier" ? "Agreed by phone" : "Free"}

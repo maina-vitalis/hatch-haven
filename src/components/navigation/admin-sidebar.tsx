@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { BirdIcon, StoreIcon } from "lucide-react";
+import { StoreIcon } from "lucide-react";
 
+import { BrandMark } from "@/components/brand-mark";
 import {
   Sidebar,
   SidebarContent,
@@ -28,9 +29,7 @@ export function AdminSidebar() {
               size="lg"
               render={<Link href="/admin/dashboard" />}
             >
-              <span className="flex size-8 shrink-0 items-center justify-center bg-primary text-primary-foreground">
-                <BirdIcon className="size-4" />
-              </span>
+              <BrandMark />
               <span className="flex flex-col">
                 <span className="type-title-md">Hatch Haven</span>
                 <span className="type-body-sm text-muted-foreground">

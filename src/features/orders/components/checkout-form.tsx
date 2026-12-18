@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getSubtotal, useCart } from "@/features/cart/store";
 import { formatKes } from "@/lib/format";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { createOrder } from "../actions";
@@ -30,7 +31,7 @@ type Errors = {
 };
 
 const deliveryOptions = [
-  { value: "farm_pickup", label: "Farm Pickup in Ruai", price: "Free" },
+  { value: "farm_pickup", label: `Farm Pickup in ${site.town}`, price: "Free" },
   {
     value: "courier",
     label: "Countrywide Delivery",

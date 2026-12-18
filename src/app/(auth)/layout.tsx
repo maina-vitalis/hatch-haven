@@ -1,7 +1,9 @@
-import { ArrowLeftIcon, BirdIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+
+import { site } from "@/lib/site";
 import peacock from "./../../../public/assets/parrot2.jpg";
 
 export default function AuthLayout({
@@ -23,15 +25,14 @@ export default function AuthLayout({
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/85 via-black/25 to-transparent p-6 lg:p-8">
           <div className="hidden max-w-lg flex-col gap-2 text-white lg:flex">
             <p className="type-mono-sm tracking-wider uppercase">
-              Ruai Aviary · Nairobi, Kenya
+              {site.location}, Kenya
             </p>
             <p className="type-headline-lg text-balance">
               Pedigreed fancy pigeons &amp; ornamental fowl, bred with verified
               care.
             </p>
             <p className="type-body-md text-white/90">
-              Closed alloy ring IDs, PMV-1 vaccination logs, and 48-hour
-              live-arrival crate delivery.
+              48-hour live-arrival guarantee on crate delivery across Kenya.
             </p>
           </div>
         </div>
@@ -49,7 +50,7 @@ export default function AuthLayout({
         <main className="mx-auto w-full max-w-md">{children}</main>
 
         <footer className="type-body-sm text-center text-muted-foreground">
-          Hatch Haven Acres · Ruai, Nairobi
+          {site.name} · {site.location}
         </footer>
       </div>
     </div>

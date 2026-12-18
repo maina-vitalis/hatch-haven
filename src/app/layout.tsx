@@ -23,7 +23,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");documen
 export const metadata: Metadata = {
   title: "Hatch Haven",
   description:
-    "Pedigreed birds, fertile hatching eggs, and aviary supplies from Ruai, Nairobi.",
+    "Pedigreed birds, fertile hatching eggs, and aviary supplies from Nanyuki, Laikipia County.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

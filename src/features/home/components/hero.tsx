@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import peacock from "../../../../public/assets/peacock-auth.jpg";
@@ -12,15 +13,15 @@ export function Hero() {
       <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 lg:grid-cols-2 lg:px-8 lg:py-12">
         <div className="flex flex-col items-start gap-4">
           <span className="type-label-md bg-primary-muted px-2 py-1 text-primary-muted-foreground">
-            Ruai Aviary · Nairobi, Kenya
+            {site.location}, Kenya
           </span>
           <h1 className="type-display text-balance">
             Pedigreed Fancy Pigeons &amp; Ornamental Fowl, Bred with Care
           </h1>
           <p className="type-body-lg max-w-prose text-muted-foreground">
-            Ringed, vaccinated birds with a 48-hour live-arrival guarantee.
+            Healthy birds with a 48-hour live-arrival guarantee.
             Delivered in ventilated crates across Kenya, or collected from our
-            farm in Ruai.
+            farm in {site.town}.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
