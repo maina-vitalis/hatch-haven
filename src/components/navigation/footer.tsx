@@ -12,11 +12,11 @@ export function Footer() {
           <p>48-Hour Live-Arrival Guarantee</p>
           <a
             href={`tel:${site.phone.replaceAll(" ", "")}`}
-            className="hover:text-primary"
+            className="inline-flex min-h-6 items-center self-start hover:text-primary"
           >
             {site.phone}
           </a>
-          <a href={`mailto:${site.email}`} className="hover:text-primary">
+          <a href={`mailto:${site.email}`} className="inline-flex min-h-6 items-center self-start hover:text-primary">
             {site.email}
           </a>
         </div>
@@ -27,7 +27,7 @@ export function Footer() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary"
+                className="inline-flex min-h-6 items-center self-start hover:text-primary"
               >
                 {link.label}
               </a>
