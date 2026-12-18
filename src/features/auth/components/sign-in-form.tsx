@@ -18,6 +18,7 @@ import { authClient } from "@/lib/auth-client";
 import { signInSchema } from "../schemas";
 import { PasswordInput } from "./password-input";
 import { getNext, withNext } from "@/lib/safe-next";
+import { KeepNextLink } from "./keep-next-link";
 
 type Errors = { email?: string[]; password?: string[]; form?: string };
 
@@ -86,7 +87,15 @@ export function SignInForm() {
         </Field>
 
         <Field data-invalid={!!errors.password}>
-          <FieldLabel htmlFor="password">Password</FieldLabel>
+          <div className="flex items-center justify-between gap-2">
+            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <KeepNextLink
+              href="/forgot-password"
+              className="type-body-sm text-primary underline"
+            >
+              Forgot password?
+            </KeepNextLink>
+          </div>{" "}
           <PasswordInput
             id="password"
             name="password"

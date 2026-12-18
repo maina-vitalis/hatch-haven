@@ -14,3 +14,17 @@ export const signUpSchema = z.object({
     .min(8, "Use at least 8 characters.")
     .max(128, "Use 128 characters or fewer."),
 });
+
+export const newPasswordSchema = z
+  .object({
+    otp: z.string().regex(/^\d{6}$/, "Enter the 6-digit code."),
+    password: z
+      .string()
+      .min(8, "Use at least 8 characters.")
+      .max(128, "Use 128 characters or fewer."),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "The passwords do not match.",
+  });
