@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FieldSeparator } from "@/components/ui/field";
 import { GoogleButton } from "@/features/auth/components/google-button";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
@@ -35,6 +36,17 @@ export default function SignInPage() {
         >
           Create a buyer account
         </KeepNextLink>
+      </p>
+      <p className="type-body-sm text-center text-muted-foreground">
+        By continuing, you agree to our{" "}
+        <Link href="/terms" className="underline hover:text-primary">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline hover:text-primary">
+          Privacy Policy
+        </Link>
+        .
       </p>
     </section>
   );

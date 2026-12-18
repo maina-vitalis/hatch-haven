@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -20,20 +22,40 @@ export function Footer() {
             {site.email}
           </a>
         </div>
-        <ul className="flex gap-4">
-          {site.social.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center self-start hover:text-primary"
+        <div className="flex flex-col gap-2 sm:items-end">
+          <ul className="flex gap-4">
+            {site.social.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-6 items-center self-start hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex gap-4">
+            <li>
+              <Link
+                href="/privacy"
+                className="inline-flex min-h-6 items-center hover:text-primary"
               >
-                {link.label}
-              </a>
+                Privacy Policy
+              </Link>
             </li>
-          ))}
-        </ul>
+            <li>
+              <Link
+                href="/terms"
+                className="inline-flex min-h-6 items-center hover:text-primary"
+              >
+                Terms of Service
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );
