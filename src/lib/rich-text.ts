@@ -20,8 +20,22 @@ export function toPlainText(html: string) {
   return html
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// A short plain summary for search results and link previews.
+export function toSummary(html: string, maxLength = 160) {
+  const text = toPlainText(html);
+  if (text.length <= maxLength) return text;
+
+  const cut = text.slice(0, maxLength - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")) || cut}…`;
 }
 
 function escapeHtml(text: string) {

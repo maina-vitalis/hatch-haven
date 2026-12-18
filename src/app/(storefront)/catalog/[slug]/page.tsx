@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductDetail } from "@/features/catalog/components/product-detail";
 import { getProductBySlug } from "@/features/catalog/queries";
+import { toSummary } from "@/lib/rich-text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${product?.name ?? "Not Found"} | Hatch Haven`,
-    description: product?.description,
+    description: product && toSummary(product.description),
   };
 }
 
