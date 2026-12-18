@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
-const r2PublicUrl = process.env.R2_PUBLIC_URL;
+// Production photos live on our own domain. R2_PUBLIC_URL adds the bucket
+// for the current environment, such as the r2.dev bucket in development.
+const photoHosts = [
+  ...new Set(["https://media.hatchhavenacres.com", process.env.R2_PUBLIC_URL]),
+].filter((host): host is string => !!host);
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,7 +12,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   images: {
-    remotePatterns: r2PublicUrl ? [new URL(`${r2PublicUrl}/products/**`)] : [],
+    remotePatterns: photoHosts.map((host) => new URL(`${host}/products/**`)),
   },
   cacheComponents: true,
   partialPrefetching: true,
