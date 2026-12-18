@@ -317,3 +317,37 @@
   line-height: 1rem;
   font-variant-numeric: tabular-nums;
 }
+
+/* Formatted text from the rich text editor: descriptions now, the blog later. */
+@layer components {
+  .rich-text {
+    overflow-wrap: anywhere;
+  }
+  .rich-text > * + * {
+    margin-top: 0.75em;
+  }
+  .rich-text h2 {
+    @apply type-title-lg text-foreground;
+  }
+  .rich-text h3 {
+    @apply type-title-md text-foreground;
+  }
+  .rich-text strong {
+    @apply font-semibold text-foreground;
+  }
+  .rich-text ul {
+    @apply list-disc pl-6;
+  }
+  .rich-text ol {
+    @apply list-decimal pl-6;
+  }
+  .rich-text li + li {
+    margin-top: 0.25em;
+  }
+  .rich-text blockquote {
+    @apply border-l-2 border-primary pl-4 italic;
+  }
+  .rich-text a {
+    @apply text-primary underline;
+  }
+}

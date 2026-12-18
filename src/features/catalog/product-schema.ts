@@ -1,3 +1,4 @@
+import { toPlainText } from "@/lib/rich-text";
 import { z } from "zod";
 
 const requiredText = z.string().trim().min(1, "Fill this in.").max(200);
@@ -24,7 +25,10 @@ const wholeNumber = (min: number) =>
 const base = z.object({
   name: requiredText,
   sku: requiredText.toUpperCase(),
-  description: z.string().trim().min(1, "Fill this in.").max(2000),
+  description: z
+    .string()
+    .max(20_000, "The description is too long.")
+    .refine((html) => toPlainText(html).length > 0, "Fill this in."),
   priceKes: wholeNumber(1),
   stockQty: wholeNumber(0),
   images: z.array(z.string()).max(6, "Use up to 6 photos."),

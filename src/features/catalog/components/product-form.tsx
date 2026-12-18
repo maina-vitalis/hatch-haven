@@ -16,13 +16,13 @@ import {
   NativeSelect,
   NativeSelectOption,
 } from "@/components/ui/native-select";
-import { Textarea } from "@/components/ui/textarea";
 
 import { submitProduct } from "../admin-actions";
 import { categoryLabels, sexLabels, speciesLabels } from "../labels";
 import { productSchema } from "../product-schema";
 import type { getProductForEdit } from "../queries";
 import { PhotoPicker } from "./photo-picker";
+import { RichTextEditor } from "@/components/rich-text-editor";
 
 type Product = NonNullable<Awaited<ReturnType<typeof getProductForEdit>>>;
 type Category = Product["category"];
@@ -38,6 +38,7 @@ export function ProductForm({ product }: { product?: Product }) {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
   const [pending, startTransition] = useTransition();
+  const [formKey, setFormKey] = useState(0);
 
   const bird = product?.birdDetails;
   const eggs = product?.hatchingEggBatch;
@@ -172,12 +173,12 @@ export function ProductForm({ product }: { product?: Product }) {
 
         <Field data-invalid={!!errors.description}>
           <FieldLabel htmlFor="description">Description</FieldLabel>
-          <Textarea
+          <RichTextEditor
+            key={formKey}
             id="description"
             name="description"
-            rows={4}
             defaultValue={product?.description}
-            aria-invalid={!!errors.description}
+            invalid={!!errors.description}
           />
           <FieldError>{errors.description?.[0]}</FieldError>
         </Field>

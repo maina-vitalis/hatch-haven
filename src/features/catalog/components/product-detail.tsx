@@ -9,6 +9,8 @@ import { ProductSpecs } from "./product-specs";
 import { AddToCartButton } from "@/features/cart/components/add-to-cart-button";
 import { ProductGallery } from "./product-gallery";
 import { MessageCircleIcon } from "lucide-react";
+import { sanitizeRichText } from "@/lib/sanitize-rich-text";
+import { ProductDescription } from "./product-description";
 
 export function ProductDetail({ product }: { product: CatalogProduct }) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
@@ -44,10 +46,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
             {eggs && " / egg"}
           </p>
         </div>
-
-        <p className="type-body-lg text-muted-foreground">
-          {product.description}
-        </p>
+        <ProductDescription html={sanitizeRichText(product.description)} />
 
         <ProductSpecs product={product} />
         <AddToCartButton

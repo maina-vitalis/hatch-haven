@@ -10,6 +10,7 @@ import { requireAdmin } from "@/features/auth/guard";
 import { createPhotoUpload } from "@/lib/r2";
 import { productSchema } from "./product-schema";
 import { ProductError, saveProduct } from "./save-product";
+import { sanitizeRichText } from "@/lib/sanitize-rich-text";
 
 const publishSchema = z.object({
   productId: z.uuid(),
@@ -71,7 +72,13 @@ export async function submitProduct(
   }
 
   try {
-    await saveProduct(product.data, current.data);
+    await saveProduct(
+      {
+        ...product.data,
+        description: sanitizeRichText(product.data.description),
+      },
+      current.data,
+    );
   } catch (error) {
     if (error instanceof ProductError) return { error: error.message };
 
