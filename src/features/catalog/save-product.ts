@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 
 import { db } from "@/db";
 import { birdDetails, hatchingEggBatches, products } from "@/db/schema";
+import { deletePhotos } from "@/lib/r2";
 
 import type { ProductInput } from "./product-schema";
 
@@ -23,10 +24,18 @@ export async function saveProduct(input: ProductInput, existing?: Existing) {
     input;
   const values = { name, sku, description, priceKes, images, isPublished };
 
-  await db.transaction(async (tx) => {
+  const removedPhotos = await db.transaction(async (tx) => {
     let productId: string;
+    let removed: string[] = [];
 
     if (existing) {
+      const [before] = await tx
+        .select({ images: products.images })
+        .from(products)
+        .where(eq(products.id, existing.id));
+
+      removed = (before?.images ?? []).filter((url) => !images.includes(url));
+
       const stockChanged = stockQty !== existing.stockQty;
 
       // Someone may buy this while the form is open. Only change the stock if
@@ -98,5 +107,10 @@ export async function saveProduct(input: ProductInput, existing?: Existing) {
           set: batch,
         });
     }
+
+    return removed;
   });
+
+  // Only after the save worked, so the product never points at a lost photo.
+  await deletePhotos(removedPhotos);
 }
