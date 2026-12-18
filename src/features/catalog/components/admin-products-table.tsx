@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { categoryLabels, sexLabels } from "../labels";
 import type { getAllProducts } from "../queries";
 import { PublishSwitch } from "./publish-switch";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 type Product = Awaited<ReturnType<typeof getAllProducts>>[number];
 
@@ -60,21 +62,25 @@ const columns = helper.columns([
       ),
     },
   ),
+
   helper.accessor((product) => categoryLabels[product.category], {
     id: "category",
     header: "Category",
   }),
+
   helper.accessor(getDetails, {
     id: "details",
     header: "Details",
     enableSorting: false,
   }),
+
   helper.accessor("priceKes", {
     header: "Price",
     cell: ({ getValue }) => (
       <span className="type-mono-sm">{formatKes(getValue())}</span>
     ),
   }),
+
   helper.accessor("stockQty", {
     header: "Stock",
     cell: ({ getValue }) => (
@@ -89,6 +95,7 @@ const columns = helper.columns([
       </span>
     ),
   }),
+
   helper.display({
     id: "published",
     header: "In Store",
@@ -98,6 +105,25 @@ const columns = helper.columns([
         name={product.name}
         isPublished={product.isPublished}
       />
+    ),
+  }),
+
+  helper.display({
+    id: "actions",
+    header: "Action",
+    cell: ({ row: { original: product } }) => (
+      <Button
+        variant="outline"
+        nativeButton={false}
+        render={
+          <Link
+            href={`/admin/products/${product.id}`}
+            aria-label={`Edit ${product.name}`}
+          />
+        }
+      >
+        Edit
+      </Button>
     ),
   }),
 ]);

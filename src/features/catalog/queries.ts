@@ -60,3 +60,12 @@ export async function getAllProducts() {
     orderBy: { createdAt: "desc" },
   });
 }
+
+export async function getProductForEdit(id: string) {
+  await requireAdmin();
+
+  return db.query.products.findFirst({
+    where: { id },
+    with: { birdDetails: true, hatchingEggBatch: true },
+  });
+}

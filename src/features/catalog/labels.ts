@@ -10,3 +10,11 @@ export const categoryLabels = {
   hatching_egg: "Hatching Eggs",
   supply: "Supplies",
 };
+
+export const speciesLabels = {
+  pigeon: "Fancy Pigeon",
+  peafowl: "Peafowl",
+  pheasant: "Ornamental Pheasant",
+  poultry: "Poultry",
+  waterfowl: "Waterfowl",
+};
