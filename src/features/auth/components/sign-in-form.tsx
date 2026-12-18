@@ -17,6 +17,7 @@ import { authClient } from "@/lib/auth-client";
 
 import { signInSchema } from "../schemas";
 import { PasswordInput } from "./password-input";
+import { getNext, withNext } from "@/lib/safe-next";
 
 type Errors = { email?: string[]; password?: string[]; form?: string };
 
@@ -45,7 +46,10 @@ export function SignInForm() {
     if (error?.code === "EMAIL_NOT_VERIFIED") {
       setPending(false);
       router.push(
-        `/verify-email?email=${encodeURIComponent(result.data.email)}`,
+        withNext(
+          `/verify-email?email=${encodeURIComponent(result.data.email)}`,
+          getNext(),
+        ),
       );
       return;
     }
@@ -60,7 +64,7 @@ export function SignInForm() {
     }
 
     setPending(false);
-    router.push("/");
+    router.push(getNext());
     router.refresh();
   }
 

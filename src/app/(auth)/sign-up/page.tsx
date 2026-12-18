@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { FieldSeparator } from "@/components/ui/field";
 import { GoogleButton } from "@/features/auth/components/google-button";
 import { SignUpForm } from "@/features/auth/components/sign-up-form";
+import { KeepNextLink } from "@/features/auth/components/keep-next-link";
 
 export const metadata: Metadata = {
   title: "Create Account | Hatch Haven",
@@ -29,9 +29,12 @@ export default function SignUpPage() {
 
       <p className="type-body-sm text-center text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/sign-in" className="font-medium text-primary underline">
+        <KeepNextLink
+          href="/sign-in"
+          className="font-medium text-primary underline"
+        >
           Sign in
-        </Link>
+        </KeepNextLink>
       </p>
     </section>
   );

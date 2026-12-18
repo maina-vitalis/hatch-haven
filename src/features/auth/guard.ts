@@ -1,4 +1,5 @@
 import { auth } from "@/lib/auth";
+import { withNext } from "@/lib/safe-next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
@@ -8,10 +9,10 @@ export const getSession = cache(async () =>
   auth.api.getSession({ headers: await headers() }),
 );
 
-export async function requireUser() {
+export async function requireUser(returnTo = "/") {
   const session = await getSession();
 
-  if (!session) redirect("/sign-in");
+  if (!session) redirect(withNext("/sign-in", returnTo));
 
   return session.user;
 }

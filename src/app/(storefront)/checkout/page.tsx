@@ -19,7 +19,7 @@ export default function CheckoutPage() {
 }
 
 async function Checkout() {
-  const user = await requireUser();
+  const user = await requireUser("/checkout");
 
   return <CheckoutForm name={user.name} />;
 }

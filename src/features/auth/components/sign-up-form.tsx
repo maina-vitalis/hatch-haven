@@ -16,6 +16,7 @@ import { authClient } from "@/lib/auth-client";
 
 import { signUpSchema } from "../schemas";
 import { PasswordInput } from "./password-input";
+import { getNext, withNext } from "@/lib/safe-next";
 
 type Errors = {
   name?: string[];
@@ -54,7 +55,12 @@ export function SignUpForm() {
     }
 
     setPending(false);
-    router.push(`/verify-email?email=${encodeURIComponent(result.data.email)}`);
+    router.push(
+      withNext(
+        `/verify-email?email=${encodeURIComponent(result.data.email)}`,
+        getNext(),
+      ),
+    );
   }
 
   return (

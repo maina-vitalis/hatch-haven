@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { authClient } from "@/lib/auth-client";
+import { getNext, withNext } from "@/lib/safe-next";
 
 export function GoogleButton() {
   const [error, setError] = useState<string>();
@@ -17,8 +18,8 @@ export function GoogleButton() {
     // On success the browser leaves for Google, so pending stays true.
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
-      errorCallbackURL: "/sign-in",
+      callbackURL: getNext(),
+      errorCallbackURL: withNext("/sign-in", getNext()),
     });
 
     if (error) {

@@ -17,12 +17,15 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { authClient } from "@/lib/auth-client";
+import { safeNext } from "@/lib/safe-next";
 
 const CODE_LENGTH = 6;
 
 export function VerifyEmailForm() {
   const router = useRouter();
-  const email = useSearchParams().get("email") ?? "";
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email") ?? "";
+  const next = safeNext(searchParams.get("next"));
   const [otp, setOtp] = useState("");
   const [error, setError] = useState<string>();
   const [notice, setNotice] = useState<string>();
@@ -46,7 +49,7 @@ export function VerifyEmailForm() {
     }
 
     setPending(false);
-    router.push("/");
+    router.push(next);
     router.refresh();
   }
 
