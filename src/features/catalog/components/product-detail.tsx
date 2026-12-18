@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { BirdIcon, MessageCircleIcon } from "lucide-react";
 import { site } from "@/lib/site";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -9,6 +7,8 @@ import { cn } from "@/lib/utils";
 import type { CatalogProduct } from "../queries";
 import { ProductSpecs } from "./product-specs";
 import { AddToCartButton } from "@/features/cart/components/add-to-cart-button";
+import { ProductGallery } from "./product-gallery";
+import { MessageCircleIcon } from "lucide-react";
 
 export function ProductDetail({ product }: { product: CatalogProduct }) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
@@ -19,21 +19,7 @@ export function ProductDetail({ product }: { product: CatalogProduct }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden border bg-muted">
-        {product.images[0] ? (
-          <Image
-            src={product.images[0]}
-            alt={product.name}
-            fill
-            preload
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <BirdIcon className="size-24 text-muted-foreground" />
-        )}
-      </div>
-
+      <ProductGallery images={product.images} name={product.name} />
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center gap-2">
           <span
