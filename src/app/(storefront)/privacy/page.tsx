@@ -66,8 +66,8 @@ export default function PrivacyPage() {
         <li>
           <strong>Saved in your browser:</strong> your shopping cart and your
           light or dark theme choice are saved on your own device, and a
-          sign-in cookie keeps you signed in. We do not use advertising or
-          tracking cookies.
+          sign-in cookie keeps you signed in. If you accept analytics
+          cookies, we also collect usage statistics. See section 4.
         </li>
       </ul>
 
@@ -103,7 +103,45 @@ export default function PrivacyPage() {
         .
       </p>
 
-      <h2>4. How we use your data</h2>
+      <h2>4. Cookies and analytics</h2>
+      <p>
+        With your permission, we use Google Analytics, loaded through Google
+        Tag Manager, to understand how visitors use the website: which pages
+        they view, how they found us, and roughly what device and region they
+        use. We use this only to improve the site. We do not use it for
+        advertising and we do not sell it.
+      </p>
+      <p>
+        These tools set cookies and send Google your IP address and
+        browsing activity on this site, and Google may process it outside
+        Kenya. Nothing is collected until you choose{" "}
+        <strong>Accept</strong> on the cookie banner. If you choose{" "}
+        <strong>Decline</strong>, or ignore the banner, analytics stays off.
+        The site works the same either way.
+      </p>
+      <p>
+        We remember your choice in your browser. To change it, clear this
+        site&rsquo;s data in your browser settings and the banner will appear
+        again. You can also block analytics with Google&rsquo;s{" "}
+        <a
+          href="https://tools.google.com/dlpage/gaoptout"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          opt-out browser add-on
+        </a>
+        . Learn more in{" "}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          how Google uses data from sites that use its services
+        </a>
+        .
+      </p>
+
+      <h2>5. How we use your data</h2>
       <ul>
         <li>To create your account and sign you in.</li>
         <li>
@@ -129,7 +167,7 @@ export default function PrivacyPage() {
         without your consent.
       </p>
 
-      <h2>5. Who we share it with</h2>
+      <h2>6. Who we share it with</h2>
       <p>We share only what each service needs to do its job:</p>
       <ul>
         <li>
@@ -137,7 +175,9 @@ export default function PrivacyPage() {
           to take your payment.
         </li>
         <li>
-          <strong>Google:</strong> only if you choose to sign in with Google.
+          <strong>Google:</strong> if you choose to sign in with Google, and,
+          only if you accept analytics cookies, for Google Analytics (see
+          section 4).
         </li>
         <li>
           <strong>Resend:</strong> your email address, to deliver the codes we
@@ -166,7 +206,7 @@ export default function PrivacyPage() {
         Protection Act requires.
       </p>
 
-      <h2>6. How long we keep it</h2>
+      <h2>7. How long we keep it</h2>
       <ul>
         <li>Account details: until you ask us to delete your account.</li>
         <li>
@@ -176,7 +216,7 @@ export default function PrivacyPage() {
         <li>Sign-in records: until your session ends or expires.</li>
       </ul>
 
-      <h2>7. Your rights</h2>
+      <h2>8. Your rights</h2>
       <p>Under the Data Protection Act, 2019 you have the right to:</p>
       <ul>
         <li>be told how we use your data (this policy);</li>
@@ -202,19 +242,19 @@ export default function PrivacyPage() {
         .
       </p>
 
-      <h2>8. How we protect it</h2>
+      <h2>9. How we protect it</h2>
       <p>
         The site uses encrypted connections (HTTPS), passwords are stored
         hashed, and only farm staff who need it can see order details.
       </p>
 
-      <h2>9. Children</h2>
+      <h2>10. Children</h2>
       <p>
         Accounts and orders are for people aged 18 or over. We do not knowingly
         collect data from children.
       </p>
 
-      <h2>10. Changes to this policy</h2>
+      <h2>11. Changes to this policy</h2>
       <p>
         If we change this policy, we will update it on this page and change the
         date at the top. Please also read our{" "}

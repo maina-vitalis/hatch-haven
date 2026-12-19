@@ -1,7 +1,10 @@
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
+import { CookieBanner } from "@/components/cookie-banner";
+import { consentDefaultScript } from "@/lib/consent";
 import { isIndexable, siteDescription, siteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -41,6 +44,10 @@ export const metadata: Metadata = {
   robots: isIndexable ? undefined : { index: false, follow: false },
 };
 
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const hasAnalytics = Boolean(gtmId || gaId);
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -50,8 +57,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {hasAnalytics ? (
+          <script dangerouslySetInnerHTML={{ __html: consentDefaultScript }} />
+        ) : null}
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}
+        {hasAnalytics ? <CookieBanner /> : null}
+      </body>
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   );
 }
