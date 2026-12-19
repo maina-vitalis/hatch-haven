@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { JsonLd } from "@/components/json-ld";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SpeciesSkeleton } from "@/features/catalog/components/catalog-skeletons";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import {
   getCatalogProducts,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function SpeciesPage({ params }: Props) {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 lg:px-8">
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<SpeciesSkeleton />}>
         <Species params={params} />
       </Suspense>
     </div>

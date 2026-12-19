@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { PostGridSkeleton } from "@/features/blog/components/blog-skeletons";
 import { PostCard } from "@/features/blog/components/post-card";
 import { getPublishedPosts } from "@/features/blog/queries";
 
@@ -21,7 +21,7 @@ export default function BlogPage() {
           Breeding notes, hatching tips and care guides.
         </p>
       </div>
-      <Suspense fallback={<Skeleton className="mt-6 h-96 w-full" />}>
+      <Suspense fallback={<PostGridSkeleton />}>
         <Posts />
       </Suspense>
     </div>

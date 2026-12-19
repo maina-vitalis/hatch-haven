@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { OrdersSkeleton } from "@/features/orders/components/order-skeletons";
 import { OrderCard } from "@/features/orders/components/order-card";
 import { getMyOrders } from "@/features/orders/queries";
 
@@ -16,7 +16,7 @@ export default function OrdersPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
       <h1 className="type-headline-lg border-b pb-4">My Orders</h1>
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<OrdersSkeleton />}>
         <Orders />
       </Suspense>
     </div>

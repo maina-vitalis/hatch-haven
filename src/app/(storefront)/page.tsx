@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/json-ld";
-import { Skeleton } from "@/components/ui/skeleton";
+import { FeaturedBirdsSkeleton } from "@/features/catalog/components/catalog-skeletons";
+import { EggClutchesSkeleton } from "@/features/home/components/egg-clutches-skeleton";
 import { businessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { FeaturedBirds } from "@/features/catalog/components/featured-birds";
 import { EggClutches } from "@/features/home/components/egg-clutches";
@@ -35,12 +36,12 @@ export default function HomePage() {
               View All
             </Link>
           </div>
-          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+          <Suspense fallback={<FeaturedBirdsSkeleton />}>
             <FeaturedBirds />
           </Suspense>
         </section>
 
-        <Suspense fallback={<Skeleton className="h-80 w-full" />}>
+        <Suspense fallback={<EggClutchesSkeleton />}>
           <EggClutches />
         </Suspense>
 

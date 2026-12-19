@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/table-skeleton";
 import { AdminOrdersTable } from "@/features/orders/components/admin-orders-table";
 import { getAllOrders } from "@/features/orders/queries";
 
@@ -11,7 +11,7 @@ export default function AdminOrdersPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <h1 className="type-headline-lg">Orders</h1>
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<TableSkeleton />}>
         <Orders />
       </Suspense>
     </div>

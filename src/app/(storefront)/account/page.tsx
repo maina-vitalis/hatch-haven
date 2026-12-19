@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { AccountSkeleton } from "@/features/account/components/account-skeleton";
 import { PasswordForm } from "@/features/account/components/password-form";
 import { ProfileForm } from "@/features/account/components/profile-form";
 import { getAccount } from "@/features/account/queries";
@@ -21,7 +21,7 @@ export default function AccountPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8">
       <h1 className="type-headline-lg border-b pb-4">My Account</h1>
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<AccountSkeleton />}>
         <Account />
       </Suspense>
     </div>

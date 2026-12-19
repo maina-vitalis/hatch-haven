@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/table-skeleton";
 import { AdminProductsTable } from "@/features/catalog/components/admin-products-table";
 import { getAllProducts } from "@/features/catalog/queries";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export default function AdminProductsPage() {
           Add Product
         </Button>
       </div>{" "}
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<TableSkeleton />}>
         <Products />
       </Suspense>
     </div>

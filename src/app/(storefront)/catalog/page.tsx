@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { CatalogSkeleton } from "@/features/catalog/components/catalog-skeletons";
 import {
   ActiveFilters,
   CatalogFilters,
@@ -62,7 +62,7 @@ export async function generateMetadata({
 export default function CatalogPage({ searchParams }: Props) {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 lg:px-8">
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<CatalogSkeleton />}>
         <Catalog searchParams={searchParams} />
       </Suspense>
     </div>

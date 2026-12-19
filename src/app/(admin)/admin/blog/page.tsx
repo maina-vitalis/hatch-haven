@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/table-skeleton";
 import { AdminPostsTable } from "@/features/blog/components/admin-posts-table";
 import { getAllPosts } from "@/features/blog/queries";
 
@@ -22,7 +22,7 @@ export default function AdminBlogPage() {
           New Post
         </Button>
       </div>
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <Suspense fallback={<TableSkeleton />}>
         <Posts />
       </Suspense>
     </div>
