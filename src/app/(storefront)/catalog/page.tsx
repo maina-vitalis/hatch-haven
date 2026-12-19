@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   ActiveFilters,
   CatalogFilters,
+  CatalogSearch,
 } from "@/features/catalog/components/catalog-filters";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import { getCatalogProducts } from "@/features/catalog/queries";
@@ -78,6 +79,7 @@ async function Catalog({ searchParams }: Props) {
       <div className="flex flex-col items-start gap-8 lg:flex-row">
         <CatalogFilters filters={filters} />
         <div className="flex w-full flex-1 flex-col gap-6">
+          <CatalogSearch filters={filters} />
           <ActiveFilters filters={filters} count={products.length} />
           {products.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

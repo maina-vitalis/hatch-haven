@@ -35,8 +35,24 @@ function birdFilter({ category, species, sex }: CatalogFilters) {
   };
 }
 
+// Matches the name, description or (for birds) breed. % and _ are wildcards in
+// LIKE, so escape them to search for the characters themselves.
+function searchFilter(q?: string) {
+  if (!q) return {};
+
+  const pattern = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+
+  return {
+    OR: [
+      { name: { ilike: pattern } },
+      { description: { ilike: pattern } },
+      { birdDetails: { breed: { ilike: pattern } } },
+    ],
+  };
+}
+
 export function getCatalogProducts(filters: CatalogFilters) {
-  const { category, sort, minPrice, maxPrice } = filters;
+  const { category, sort, minPrice, maxPrice, q } = filters;
 
   return db.query.products.findMany({
     where: {
@@ -44,6 +60,7 @@ export function getCatalogProducts(filters: CatalogFilters) {
       category,
       ...birdFilter(filters),
       ...priceFilter(minPrice, maxPrice),
+      ...searchFilter(q),
     },
     with: {
       birdDetails: true,

@@ -51,8 +51,10 @@ function catalogHref({
   sort,
   minPrice,
   maxPrice,
+  q,
 }: Filters) {
   const params = new URLSearchParams({ category });
+  if (q) params.set("q", q);
   if (species) params.set("species", species);
   if (sex) params.set("sex", sex);
   if (minPrice) params.set("minPrice", String(minPrice));
@@ -185,6 +187,7 @@ function PriceForm({ filters }: { filters: Filters }) {
         <input type="hidden" name="species" value={filters.species} />
       )}
       {filters.sex && <input type="hidden" name="sex" value={filters.sex} />}
+      {filters.q && <input type="hidden" name="q" value={filters.q} />}
       {filters.sort !== "newest" && (
         <input type="hidden" name="sort" value={filters.sort} />
       )}
@@ -245,10 +248,14 @@ export function ActiveFilters({
   filters: Filters;
   count: number;
 }) {
-  const { category, species, sex, minPrice, maxPrice, sort } = filters;
+  const { category, species, sex, minPrice, maxPrice, sort, q } = filters;
   const isBird = category === "bird";
 
   const chips = [
+    q && {
+      label: `“${q}”`,
+      href: catalogHref({ ...filters, q: undefined }),
+    },
     isBird &&
       species && {
         label: speciesOptions.find((option) => option.value === species)
@@ -299,5 +306,47 @@ export function ActiveFilters({
         </Link>
       )}
     </div>
+  );
+}
+
+// Searches by name, breed or description. A plain GET form, so the term lands
+// in the URL next to the other filters, which ride along as hidden fields.
+export function CatalogSearch({ filters }: { filters: Filters }) {
+  return (
+    <Form
+      // A fresh box when the term changes from a chip or link.
+      key={filters.q ?? ""}
+      action="/catalog"
+      scroll={false}
+      role="search"
+      className="flex w-full gap-2"
+    >
+      <input type="hidden" name="category" value={filters.category} />
+      {filters.species && (
+        <input type="hidden" name="species" value={filters.species} />
+      )}
+      {filters.sex && <input type="hidden" name="sex" value={filters.sex} />}
+      {filters.minPrice && (
+        <input type="hidden" name="minPrice" value={filters.minPrice} />
+      )}
+      {filters.maxPrice && (
+        <input type="hidden" name="maxPrice" value={filters.maxPrice} />
+      )}
+      {filters.sort !== "newest" && (
+        <input type="hidden" name="sort" value={filters.sort} />
+      )}
+      <Input
+        type="search"
+        name="q"
+        maxLength={60}
+        placeholder="Search by name or breed, e.g. Silkie"
+        aria-label="Search the catalog"
+        defaultValue={filters.q}
+        className="h-10"
+      />
+      <Button type="submit" className="h-10 rounded-none px-4">
+        Search
+      </Button>
+    </Form>
   );
 }

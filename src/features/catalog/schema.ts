@@ -23,6 +23,13 @@ export const catalogFilterSchema = z.object({
     .enum(["male", "female", "bonded_pair", "unsexed"])
     .optional()
     .catch(undefined),
+  q: z
+    .string()
+    .trim()
+    .max(60)
+    .transform((value) => value || undefined)
+    .optional()
+    .catch(undefined),
   sort: z.enum(["newest", "price_asc", "price_desc"]).catch("newest"),
   minPrice: price,
   maxPrice: price,
