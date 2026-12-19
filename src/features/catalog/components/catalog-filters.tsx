@@ -7,6 +7,7 @@ import { formatKes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 import { sexLabels } from "../labels";
+import { FilterPanel } from "./filter-panel";
 import type { CatalogFilters as Filters } from "../schema";
 
 const speciesOptions = [
@@ -61,11 +62,15 @@ function catalogHref({
 }
 
 export function CatalogFilters({ filters }: { filters: Filters }) {
+  const isBird = filters.category === "bird";
+  const activeCount = [
+    isBird && filters.species,
+    isBird && filters.sex,
+    filters.minPrice || filters.maxPrice,
+  ].filter(Boolean).length;
+
   return (
-    <aside
-      aria-label="Catalog filters"
-      className="flex w-full shrink-0 flex-col gap-6 border bg-card p-6 shadow-sm lg:w-64"
-    >
+    <FilterPanel activeCount={activeCount}>
       {filters.category === "bird" && (
         <FilterGroup title="Species">
           {speciesOptions.map(({ value, label }) => (
@@ -121,7 +126,7 @@ export function CatalogFilters({ filters }: { filters: Filters }) {
           </FilterLink>
         ))}
       </FilterGroup>
-    </aside>
+    </FilterPanel>
   );
 }
 
