@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import peacock from "../../../../public/assets/peacock-auth.jpg";
+import peacock from "../../../../public/assets/hero.jpeg";
 
 export function Hero() {
   return (
@@ -19,9 +19,9 @@ export function Hero() {
             Pedigreed Fancy Pigeons &amp; Ornamental Fowl, Bred with Care
           </h1>
           <p className="type-body-lg max-w-prose text-muted-foreground">
-            Healthy birds with a 48-hour live-arrival guarantee.
-            Delivered in ventilated crates across Kenya, or collected from our
-            farm in {site.town}.
+            Healthy birds with a 48-hour live-arrival guarantee. Delivered in
+            ventilated crates across Kenya, or collected from our farm in{" "}
+            {site.town}.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
