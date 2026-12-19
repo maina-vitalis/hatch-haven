@@ -50,9 +50,10 @@ export default function PrivacyPage() {
           quantities and prices you ordered.
         </li>
         <li>
-          <strong>Payments:</strong> the M-Pesa phone number you pay with, the
-          amount, the M-Pesa receipt number and whether the payment succeeded.
-          We never see or store your M-Pesa PIN.
+          <strong>Payments:</strong> the phone number you give us, the amount,
+          the payment reference, the payment method and whether the payment
+          succeeded. Payments are handled by Paystack. We never see or store
+          your card details or your M-Pesa PIN.
         </li>
         <li>
           <strong>Sign-in records:</strong> when you are signed in, we keep
@@ -147,7 +148,7 @@ export default function PrivacyPage() {
           To send you sign-in, verification and password reset codes by email.
         </li>
         <li>
-          To take your order, confirm your M-Pesa payment and reserve your
+          To take your order, confirm your payment and reserve your
           birds, eggs or supplies.
         </li>
         <li>
@@ -170,8 +171,9 @@ export default function PrivacyPage() {
       <p>We share only what each service needs to do its job:</p>
       <ul>
         <li>
-          <strong>Safaricom (M-Pesa):</strong> your phone number and the amount,
-          to take your payment.
+          <strong>Paystack:</strong> your email address, the amount and, if you
+          pay by M-Pesa or card, the details you enter in their payment
+          window, to take your payment.
         </li>
         <li>
           <strong>Google:</strong> if you choose to sign in with Google, and,

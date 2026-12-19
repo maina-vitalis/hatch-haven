@@ -5,17 +5,20 @@ import { CheckoutError, placeOrder } from "./place-order";
 import { checkoutSchema, type CheckoutInput } from "./schemas";
 import { getMyOrder } from "./queries";
 import { startPaymentOrder } from "../payment/start-payment";
+import { verifyTransaction } from "../payment/paystack";
+import { recordTransaction } from "../payment/record-result";
 
-type Result = { orderNumber: string } | { error: string };
+// `accessCode` opens the Paystack payment window.
+type Result = { orderNumber: string; accessCode?: string } | { error: string };
 
 async function submitOrder(
-  userId: string,
+  user: { id: string; email: string },
   input: CheckoutInput,
 ): Promise<Result> {
   let order;
 
   try {
-    order = await placeOrder(userId, input);
+    order = await placeOrder(user.id, input);
   } catch (error) {
     if (error instanceof CheckoutError) return { error: error.message };
     console.error("submitOrder failed", error);
@@ -24,13 +27,15 @@ async function submitOrder(
   }
 
   // The order is already saved, so a payment problem must not lose it.
+  let accessCode: string | undefined;
+
   try {
-    await startPaymentOrder(order);
+    accessCode = await startPaymentOrder({ ...order, email: user.email });
   } catch (error) {
     console.error("startPayment failed", error);
   }
 
-  return { orderNumber: order.orderNumber };
+  return { orderNumber: order.orderNumber, accessCode };
 }
 
 export async function createOrder(input: unknown): Promise<Result> {
@@ -41,7 +46,7 @@ export async function createOrder(input: unknown): Promise<Result> {
     return { error: "Please check your details and try again." };
   }
 
-  return submitOrder(user.id, result.data);
+  return submitOrder(user, result.data);
 }
 
 export async function retryOrder(orderNumber: unknown): Promise<Result> {
@@ -57,7 +62,7 @@ export async function retryOrder(orderNumber: unknown): Promise<Result> {
     return { error: "This order cannot be paid again." };
   }
 
-  return submitOrder(user.id, {
+  return submitOrder(user, {
     customerName: order.customerName,
     customerPhone: order.customerPhone,
     deliveryMethod: order.deliveryMethod,
@@ -68,4 +73,21 @@ export async function retryOrder(orderNumber: unknown): Promise<Result> {
       quantity,
     })),
   });
+}
+
+// Runs when the Paystack window says the payment worked. It asks Paystack
+// directly, so the order is marked paid even before the webhook arrives.
+export async function confirmPayment(orderNumber: unknown) {
+  await requireUser();
+  const order =
+    typeof orderNumber === "string" ? await getMyOrder(orderNumber) : undefined;
+  const reference = order?.payments[0]?.reference;
+
+  if (!reference) return;
+
+  try {
+    await recordTransaction(reference, await verifyTransaction(reference));
+  } catch (error) {
+    console.error("confirmPayment failed", error);
+  }
 }

@@ -61,11 +61,12 @@ export default function TermsPage() {
           on sale.
         </li>
         <li>
-          You pay by M-Pesa. Your order is confirmed once we receive payment.
+          You pay by M-Pesa or card, through Paystack. Your order is confirmed
+          once we receive payment.
         </li>
         <li>
-          We will never ask for your M-Pesa PIN. Only enter it on your own
-          phone, in the M-Pesa prompt.
+          We will never ask for your M-Pesa PIN or card details. Only enter
+          them in the secure Paystack payment window or on your own phone.
         </li>
       </ul>
 
@@ -121,7 +122,7 @@ export default function TermsPage() {
           returned within 7 days of receipt. You pay the cost of returning
           them.
         </li>
-        <li>Refunds are paid back by M-Pesa.</li>
+        <li>Refunds are paid back to the method you paid with.</li>
       </ul>
 
       <h2>8. Caring for your birds</h2>

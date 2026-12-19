@@ -48,7 +48,7 @@ export function DashboardView({ data, revenue }: Props) {
       <section className="flex flex-col gap-1 border bg-card p-6">
         <h2 className="type-title-lg">Money Paid by Month</h2>
         <p className="type-body-sm text-muted-foreground">
-          M-Pesa payments received over the last 6 months
+          Payments received over the last 6 months
         </p>
         <RevenueChart data={revenue} />
       </section>

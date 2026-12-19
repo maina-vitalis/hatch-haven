@@ -46,7 +46,7 @@ export function AdminOrderActions({ orderId, orderNumber, status }: Props) {
           <AlertDialogHeader>
             <AlertDialogTitle>Cancel {orderNumber}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Check your M-Pesa messages first, in case the customer has paid.
+              Check the Paystack dashboard first, in case the customer has paid.
               The items go back into stock.
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -18,7 +18,9 @@ import { formatKes } from "@/lib/format";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import { createOrder } from "../actions";
+import { openPaystack } from "@/features/payment/open-paystack";
+
+import { confirmPayment, createOrder } from "../actions";
 import { checkoutSchema } from "../schemas";
 import Image from "next/image";
 import { BirdIcon } from "lucide-react";
@@ -74,8 +76,24 @@ export function CheckoutForm({ name }: { name: string }) {
         return;
       }
 
-      router.push(`/orders/${response.orderNumber}`);
-      clear();
+      const { orderNumber, accessCode } = response;
+
+      function goToOrder() {
+        router.push(`/orders/${orderNumber}`);
+        clear();
+      }
+
+      if (!accessCode) return goToOrder();
+
+      // The crate is cleared only after the window closes, so the page
+      // behind it does not flip to "your crate is empty".
+      await openPaystack(accessCode, {
+        onSuccess: async () => {
+          await confirmPayment(orderNumber);
+          goToOrder();
+        },
+        onCancel: goToOrder,
+      });
     });
   }
 
@@ -109,7 +127,7 @@ export function CheckoutForm({ name }: { name: string }) {
         </Field>
 
         <Field data-invalid={!!errors.customerPhone}>
-          <FieldLabel htmlFor="customerPhone">M-Pesa Phone Number</FieldLabel>
+          <FieldLabel htmlFor="customerPhone">Phone Number</FieldLabel>
           <Input
             id="customerPhone"
             name="customerPhone"
@@ -221,9 +239,9 @@ export function CheckoutForm({ name }: { name: string }) {
         <FieldError>{errors.form}</FieldError>
         <div className="type-body-sm border bg-muted p-3 text-muted-foreground">
           <p>
-            When you tap the button, we send an M-Pesa request for{" "}
-            <strong className="text-foreground">{formatKes(subtotal)}</strong>{" "}
-            to your phone. Enter your M-Pesa PIN there to pay.
+            When you tap the button, a secure Paystack window opens for{" "}
+            <strong className="text-foreground">{formatKes(subtotal)}</strong>.
+            Pay with M-Pesa or your card.
           </p>
           {method === "courier" && (
             <p className="mt-2">
@@ -234,8 +252,8 @@ export function CheckoutForm({ name }: { name: string }) {
         </div>
         <Button type="submit" className="h-11 w-full" disabled={pending}>
           {pending
-            ? "Sending M-Pesa Request…"
-            : `Pay ${formatKes(subtotal)} with M-Pesa`}
+            ? "Starting Payment…"
+            : `Pay ${formatKes(subtotal)}`}
         </Button>
       </aside>
     </form>

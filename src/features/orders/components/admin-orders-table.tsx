@@ -72,10 +72,12 @@ const columns = helper.columns([
   ),
   helper.accessor(
     ({ payments: [payment] }) =>
-      payment?.mpesaReceiptNumber ?? payment?.resultDesc ?? "No result yet",
+      payment?.status === "success"
+        ? `${payment.reference ?? payment.mpesaReceiptNumber} (${payment.channel ?? "M-Pesa"})`
+        : (payment?.resultDesc ?? "No result yet"),
     {
-      id: "mpesa",
-      header: "M-Pesa",
+      id: "payment",
+      header: "Payment",
       enableSorting: false,
       cell: ({ getValue }) => (
         <p className="max-w-56 whitespace-normal">{getValue()}</p>

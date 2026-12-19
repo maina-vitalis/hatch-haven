@@ -16,7 +16,7 @@ export default function SignInPage() {
       <div className="flex flex-col gap-1">
         <h1 className="type-headline-md">Sign in to your account</h1>
         <p className="type-body-md text-muted-foreground">
-          Track live bird dispatches, M-Pesa receipts, and saved pedigrees.
+          Track live bird dispatches, payment receipts, and saved pedigrees.
         </p>
       </div>
 

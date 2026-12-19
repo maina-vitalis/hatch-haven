@@ -17,7 +17,8 @@ const steps = ["paid", "preparing", "dispatched", "completed"] as const;
 
 export function OrderCard({ order }: { order: Order }) {
   const currentStep = steps.findIndex((step) => step === order.status);
-  const receipt = order.payments[0]?.mpesaReceiptNumber;
+  const payment = order.payments[0];
+  const receipt = payment?.reference ?? payment?.mpesaReceiptNumber;
 
   return (
     <article className="flex flex-col gap-4 border bg-card p-6">
@@ -32,7 +33,7 @@ export function OrderCard({ order }: { order: Order }) {
           </p>
           {receipt && (
             <p className="type-body-sm text-muted-foreground">
-              M-Pesa receipt {receipt}
+              Payment ref {receipt}
             </p>
           )}
         </div>

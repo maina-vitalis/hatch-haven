@@ -2,6 +2,7 @@ import { site } from "@/lib/site";
 import { formatKes } from "@/lib/format";
 
 import type { getMyOrder } from "../queries";
+import { PayButton } from "./pay-button";
 import { PaymentWatcher } from "./payment-watcher";
 import { RetryButton } from "./retry-button";
 import { OrderStatus } from "./order-status";
@@ -9,7 +10,8 @@ import { OrderStatus } from "./order-status";
 type Order = NonNullable<Awaited<ReturnType<typeof getMyOrder>>>;
 
 export function OrderSummary({ order }: { order: Order }) {
-  const paymentStatus = order.payments[0]?.status;
+  const payment = order.payments[0];
+  const paymentStatus = payment?.status;
   return (
     <section className="flex flex-col gap-6 border bg-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -21,12 +23,19 @@ export function OrderSummary({ order }: { order: Order }) {
 
       {order.status === "pending_payment" && paymentStatus === "pending" && (
         <div className="border border-primary bg-primary-muted p-4">
-          <p className="type-title-md">Check Your Phone</p>
+          <p className="type-title-md">Complete Your Payment</p>
           <p className="type-body-md">
-            We sent an M-Pesa request for {formatKes(order.totalKes)} to +
-            {order.customerPhone}. Enter your PIN to pay. This page updates by
-            itself.
+            Pay {formatKes(order.totalKes)} with M-Pesa or card to confirm this
+            order. We hold your items for a few minutes. This page updates by
+            itself once the payment is received.
           </p>
+          {payment?.accessCode && (
+            <PayButton
+              orderNumber={order.orderNumber}
+              accessCode={payment.accessCode}
+              totalKes={order.totalKes}
+            />
+          )}
           <PaymentWatcher />
         </div>
       )}
@@ -35,7 +44,7 @@ export function OrderSummary({ order }: { order: Order }) {
         <div className="border border-destructive p-4">
           <p className="type-title-md">Payment Not Received</p>
           <p className="type-body-md">
-            The M-Pesa payment did not go through, so this order was cancelled.
+            The payment did not go through, so this order was cancelled.
             You have not been charged.
           </p>
           <RetryButton orderNumber={order.orderNumber} />

@@ -19,8 +19,8 @@ const reasons = [
     icon: TruckIcon,
   },
   {
-    title: "Pay with M-Pesa",
-    text: "Approve the payment on your phone. No card needed.",
+    title: "Pay with M-Pesa or Card",
+    text: "Secure checkout by Paystack. Approve on your phone or use your card.",
     icon: SmartphoneIcon,
   },
 ];

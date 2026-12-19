@@ -11,7 +11,7 @@ export async function getMyOrder(orderNumber: string) {
     with: {
       items: true,
       payments: {
-        columns: { status: true },
+        columns: { status: true, reference: true, accessCode: true },
         orderBy: { createdAt: "desc" },
         limit: 1,
       },
@@ -29,7 +29,7 @@ export async function getMyOrders() {
     with: {
       items: { with: { product: { columns: { images: true } } } },
       payments: {
-        columns: { mpesaReceiptNumber: true },
+        columns: { reference: true, mpesaReceiptNumber: true },
         where: { status: "success" },
         limit: 1,
       },
@@ -46,7 +46,13 @@ export async function getAllOrders() {
     with: {
       items: true,
       payments: {
-        columns: { status: true, mpesaReceiptNumber: true, resultDesc: true },
+        columns: {
+          status: true,
+          reference: true,
+          channel: true,
+          mpesaReceiptNumber: true,
+          resultDesc: true,
+        },
         orderBy: { createdAt: "desc" },
         limit: 1,
       },

@@ -23,7 +23,7 @@ export async function GET() {
     `- Email: ${site.email}`,
     `- Hours: ${site.hours}`,
     "- Delivery: countrywide by crate. The delivery fee is agreed by phone after the order is placed. Pickup at the farm is free.",
-    "- Payment: M-Pesa.",
+    "- Payment: M-Pesa and card, through Paystack.",
     "- Live birds come with a 48-hour live-arrival guarantee.",
     "",
     "## Shop",
