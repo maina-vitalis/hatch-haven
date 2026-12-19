@@ -105,8 +105,7 @@ export default function PrivacyPage() {
 
       <h2>4. Cookies and analytics</h2>
       <p>
-        With your permission, we use Google Analytics, loaded through Google
-        Tag Manager, to understand how visitors use the website: which pages
+        With your permission, we use Google Analytics to understand how visitors use the website: which pages
         they view, how they found us, and roughly what device and region they
         use. We use this only to improve the site. We do not use it for
         advertising and we do not sell it.
