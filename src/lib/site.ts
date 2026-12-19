@@ -5,7 +5,7 @@ export const site = {
   location: "Nanyuki, Laikipia County",
   pickup: "Farm pickup in Nanyuki",
   phone: "+254 748 645 010",
-  email: "info@hatchhaven.co.ke",
+  email: "info@hatchhaven.com",
   hours: "Mon–Fri 8 AM–6 PM · Sat 9 AM–4 PM",
   social: [
     {
