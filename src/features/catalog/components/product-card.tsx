@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
   return (
     <Link
       href={`/catalog/${product.slug}`}
-      className="flex h-full flex-col justify-between gap-4 border bg-card p-4 shadow-sm transition-colors hover:border-primary"
+      className="flex h-full flex-col justify-between gap-3 border bg-card p-2 shadow-sm sm:gap-4 sm:p-4 transition-colors hover:border-primary"
     >
       <div className="flex flex-col gap-2">
         <div className="relative flex aspect-square items-center justify-center overflow-hidden border bg-muted">
@@ -23,24 +23,24 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
               src={product.images[0]}
               alt={product.name}
               fill
-              sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 300px, 50vw"
               className="object-cover"
             />
           ) : (
-            <BirdIcon className="size-12 text-muted-foreground" />
+            <BirdIcon className="size-8 text-muted-foreground sm:size-12" />
           )}
           <span
             className={
               inStock
-                ? "type-label-md absolute top-2 left-2 bg-success-muted px-2 py-1 text-success-muted-foreground"
-                : "type-label-md absolute top-2 left-2 bg-muted px-2 py-1 text-muted-foreground"
+                ? "type-label-md absolute top-1 left-1 bg-success-muted px-1.5 py-0.5 sm:top-2 sm:left-2 sm:px-2 sm:py-1 text-success-muted-foreground"
+                : "type-label-md absolute top-1 left-1 bg-muted px-1.5 py-0.5 sm:top-2 sm:left-2 sm:px-2 sm:py-1 text-muted-foreground"
             }
           >
             {inStock ? "Available" : "Sold Out"}
           </span>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-1 text-muted-foreground">
+        <div className="flex flex-col items-start gap-1 pt-1 text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span className="type-mono-sm border bg-muted px-2 py-1">
             #{bird?.ringNumber ?? product.sku}
           </span>
@@ -53,15 +53,17 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </span>
         </div>
 
-        <h2 className="type-title-md">{product.name}</h2>
+        <h2 className="type-title-md line-clamp-2">{product.name}</h2>
       </div>
 
-      <div className="flex items-center justify-between border-t pt-2">
+      <div className="flex flex-col gap-1 border-t pt-2 sm:flex-row sm:items-center sm:justify-between">
         <span className="type-mono-md">
           {formatKes(product.priceKes)}
           {eggs && " / egg"}
         </span>
-        <span className="type-label-md text-primary">View Details →</span>
+        <span className="type-label-md hidden text-primary sm:inline">
+          View Details →
+        </span>
       </div>
     </Link>
   );
