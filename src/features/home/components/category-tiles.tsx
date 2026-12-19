@@ -30,12 +30,12 @@ const categories = [
 
 export function CategoryTiles() {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-4">
       {categories.map(({ href, title, text, icon: Icon }) => (
         <Link
           key={title}
           href={href}
-          className="group flex flex-col gap-1 border bg-card p-4 transition-colors last:col-span-2 hover:border-primary sm:last:col-span-1"
+          className="group flex flex-col gap-1 border bg-card p-4 transition-colors  hover:border-primary sm:last:col-span-1"
         >
           <span className="mb-2 flex aspect-video items-center justify-center bg-muted text-primary">
             <Icon className="size-8" />
