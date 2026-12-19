@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  BirdIcon,
-  CrownIcon,
-  EggIcon,
-  FeatherIcon,
-  WheatIcon,
-} from "lucide-react";
+import { BirdIcon, CrownIcon, EggIcon, FeatherIcon } from "lucide-react";
 
 const categories = [
   {
@@ -31,12 +25,6 @@ const categories = [
     title: "Fertile Eggs",
     text: "Fresh from our own flocks",
     icon: EggIcon,
-  },
-  {
-    href: "/catalog?category=supply",
-    title: "Coop & Supplies",
-    text: "Grains, drinkers & crates",
-    icon: WheatIcon,
   },
 ];
 
