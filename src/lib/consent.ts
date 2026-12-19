@@ -10,8 +10,9 @@ export function updateConsent(value: Consent) {
   localStorage.setItem(CONSENT_KEY, value);
   const layer = (window.dataLayer = window.dataLayer || []);
   // Consent Mode needs the real `arguments` object, not a plain array.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function gtag(..._args: unknown[]) {
-    // biome-ignore lint/style/noArguments: gtag requires the arguments object
+    // eslint-disable-next-line prefer-rest-params
     layer.push(arguments);
   }
   gtag("consent", "update", {

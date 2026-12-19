@@ -22,13 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = toSummary(product.description);
   const url = `/catalog/${product.slug}`;
+  // What people actually type into Google.
+  const title = `${product.name} for Sale in Kenya`;
 
   return {
-    title: product.name,
+    title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: product.name,
+      title,
       description,
       url,
       // A page's openGraph replaces the site-wide one, so fall back to the logo.

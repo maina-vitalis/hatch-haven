@@ -20,7 +20,7 @@ export function FilterPanel({
   return (
     <aside
       aria-label="Catalog filters"
-      className="flex w-full shrink-0 flex-col border bg-card shadow-sm lg:w-64"
+      className="flex w-full shrink-0 flex-col border bg-card shadow-sm lg:w-64 xl:w-56"
     >
       <button
         type="button"
@@ -47,7 +47,7 @@ export function FilterPanel({
       <div
         id={panelId}
         className={cn(
-          "flex-col gap-6 border-t p-6 lg:flex lg:border-t-0",
+          "flex-col gap-6 border-t p-6 lg:flex lg:border-t-0 xl:p-4",
           open ? "flex" : "hidden",
         )}
       >

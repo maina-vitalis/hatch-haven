@@ -44,16 +44,14 @@ const pricePresets = [
   { label: "Over KES 25,000", minPrice: 25_000, maxPrice: undefined },
 ];
 
-function catalogHref({
-  category,
-  species,
-  sex,
-  sort,
-  minPrice,
-  maxPrice,
-  q,
-}: Filters) {
+// Changing any filter starts again at page 1, so the page is only added when
+// the pager asks for it.
+export function catalogHref(
+  { category, species, sex, sort, minPrice, maxPrice, q }: Omit<Filters, "page">,
+  page?: number,
+) {
   const params = new URLSearchParams({ category });
+  if (page && page > 1) params.set("page", String(page));
   if (q) params.set("q", q);
   if (species) params.set("species", species);
   if (sex) params.set("sex", sex);
@@ -244,9 +242,13 @@ const nouns = {
 export function ActiveFilters({
   filters,
   count,
+  page,
+  totalPages,
 }: {
   filters: Filters;
   count: number;
+  page: number;
+  totalPages: number;
 }) {
   const { category, species, sex, minPrice, maxPrice, sort, q } = filters;
   const isBird = category === "bird";
@@ -283,6 +285,7 @@ export function ActiveFilters({
     <div className="flex flex-wrap items-center gap-2 border bg-card p-4 shadow-sm">
       <span className="type-mono-md tabular-nums">
         Showing {count} {count === 1 ? one : many}
+        {totalPages > 1 && ` · Page ${page} of ${totalPages}`}
       </span>
       {chips.map((chip) => (
         <Link

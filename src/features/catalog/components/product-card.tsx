@@ -40,7 +40,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </span>
         </div>
 
-        <div className="flex flex-col items-start gap-1 pt-1 text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+        <div className="flex flex-col items-start gap-1 pt-1 text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
           <span className="type-mono-sm border bg-muted px-2 py-1">
             #{bird?.ringNumber ?? product.sku}
           </span>

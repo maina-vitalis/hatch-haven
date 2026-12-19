@@ -7,9 +7,11 @@ import {
   CatalogFilters,
   CatalogSearch,
 } from "@/features/catalog/components/catalog-filters";
+import { CatalogPagination } from "@/features/catalog/components/catalog-pagination";
 import { ProductCard } from "@/features/catalog/components/product-card";
-import { getCatalogProducts } from "@/features/catalog/queries";
+import { getCatalogPage } from "@/features/catalog/queries";
 import { catalogFilterSchema } from "@/features/catalog/schema";
+import { speciesPages } from "@/features/catalog/species-pages";
 import { site } from "@/lib/site";
 
 
@@ -35,18 +37,23 @@ type Props = {
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const { category } = catalogFilterSchema.parse(await searchParams);
+  const { category, species } = catalogFilterSchema.parse(await searchParams);
   const { title, intro } = headings[category];
+  // A species filter is the same page as that species' landing page.
+  const canonical =
+    category === "bird" && species
+      ? `/birds/${speciesPages[species].slug}`
+      : `/catalog?category=${category}`;
 
   return {
     title,
     description: intro,
     // Filtered and sorted views all count as the one category page.
-    alternates: { canonical: `/catalog?category=${category}` },
+    alternates: { canonical },
     openGraph: {
       title,
       description: intro,
-      url: `/catalog?category=${category}`,
+      url: canonical,
       images: ["/logo.png"],
     },
   };
@@ -64,7 +71,7 @@ export default function CatalogPage({ searchParams }: Props) {
 
 async function Catalog({ searchParams }: Props) {
   const filters = catalogFilterSchema.parse(await searchParams);
-  const products = await getCatalogProducts(filters);
+  const { products, total, page, totalPages } = await getCatalogPage(filters);
   const heading = headings[filters.category];
 
   return (
@@ -76,13 +83,18 @@ async function Catalog({ searchParams }: Props) {
         </p>
       </div>
 
-      <div className="flex flex-col items-start gap-8 lg:flex-row">
+      <div className="flex flex-col items-start gap-8 lg:flex-row xl:gap-6">
         <CatalogFilters filters={filters} />
         <div className="flex w-full flex-1 flex-col gap-6">
           <CatalogSearch filters={filters} />
-          <ActiveFilters filters={filters} count={products.length} />
+          <ActiveFilters
+            filters={filters}
+            count={total}
+            page={page}
+            totalPages={totalPages}
+          />
           {products.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4 xl:gap-4">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -92,6 +104,11 @@ async function Catalog({ searchParams }: Props) {
               Nothing here right now. Try another filter.
             </p>
           )}
+          <CatalogPagination
+            filters={filters}
+            page={page}
+            totalPages={totalPages}
+          />
         </div>
       </div>
     </div>

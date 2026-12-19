@@ -6,8 +6,37 @@ const photoHosts = [
   ...new Set(["https://media.hatchhavenacres.com", process.env.R2_PUBLIC_URL]),
 ].filter((host): host is string => !!host);
 
+// Old hatchhavenacres.com addresses, so links and search rankings carry over.
+// These slugs were misspelled on the old site and are fixed in the new catalog.
+const renamedProducts = {
+  "black-swanaustrarian-swan": "black-swan",
+  "colbalt-blue-indian-ringneck": "cobalt-blue-indian-ringneck",
+  "golden-patridge-brahma": "golden-partridge-brahma",
+  "red-buorbon-turkey": "red-bourbon-turkey",
+  cupuchine: "capuchine",
+};
+
 const nextConfig: NextConfig = {
   /* config options here */
+  async redirects() {
+    return [
+      ...Object.entries(renamedProducts).map(([from, to]) => ({
+        source: `/products/${from}`,
+        destination: `/catalog/${to}`,
+        permanent: true,
+      })),
+      {
+        source: "/products",
+        destination: "/catalog?category=bird",
+        permanent: true,
+      },
+      {
+        source: "/products/:slug",
+        destination: "/catalog/:slug",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },

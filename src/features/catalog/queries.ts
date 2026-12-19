@@ -4,11 +4,14 @@ import { CatalogFilters } from "./schema";
 import { cache } from "react";
 import { requireAdmin } from "../auth/guard";
 
+// The id breaks ties so products never jump between pages.
 const sortOrders = {
-  newest: { createdAt: "desc" },
-  price_asc: { priceKes: "asc" },
-  price_desc: { priceKes: "desc" },
+  newest: { createdAt: "desc", id: "asc" },
+  price_asc: { priceKes: "asc", id: "asc" },
+  price_desc: { priceKes: "desc", id: "asc" },
 } as const;
+
+export const PAGE_SIZE = 12;
 
 // This Drizzle version throws on undefined filter values, so only add the
 // limits that are set.
@@ -51,23 +54,64 @@ function searchFilter(q?: string) {
   };
 }
 
-export function getCatalogProducts(filters: CatalogFilters) {
-  const { category, sort, minPrice, maxPrice, q } = filters;
+function catalogWhere(filters: CatalogFilters) {
+  const { category, minPrice, maxPrice, q } = filters;
 
+  return {
+    isPublished: true,
+    category,
+    ...birdFilter(filters),
+    ...priceFilter(minPrice, maxPrice),
+    ...searchFilter(q),
+  };
+}
+
+export function getCatalogProducts(
+  filters: CatalogFilters,
+  paging?: { limit: number; offset: number },
+) {
   return db.query.products.findMany({
-    where: {
-      isPublished: true,
-      category,
-      ...birdFilter(filters),
-      ...priceFilter(minPrice, maxPrice),
-      ...searchFilter(q),
-    },
+    where: catalogWhere(filters),
     with: {
       birdDetails: true,
       hatchingEggBatch: true,
     },
-    orderBy: sortOrders[sort],
+    orderBy: sortOrders[filters.sort],
+    ...paging,
   });
+}
+
+// One page of results plus the totals the pager needs. The page is clamped, so
+// ?page=99 shows the last page instead of an empty one.
+export async function getCatalogPage(filters: CatalogFilters) {
+  const matches = await db.query.products.findMany({
+    where: catalogWhere(filters),
+    columns: { id: true },
+  });
+
+  const total = matches.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(filters.page, totalPages);
+  const products = await getCatalogProducts(filters, {
+    limit: PAGE_SIZE,
+    offset: (page - 1) * PAGE_SIZE,
+  });
+
+  return { products, total, page, totalPages };
+}
+
+// Species that have at least one live bird, for the /birds pages, the footer
+// links and the sitemap.
+export async function getPublishedSpecies() {
+  const rows = await db.query.products.findMany({
+    where: { isPublished: true, category: "bird" },
+    columns: { id: true },
+    with: { birdDetails: { columns: { species: true } } },
+  });
+
+  return [
+    ...new Set(rows.flatMap((row) => row.birdDetails?.species ?? [])),
+  ];
 }
 
 export type CatalogProduct = Awaited<

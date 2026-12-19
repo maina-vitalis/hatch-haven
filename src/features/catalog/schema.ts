@@ -30,6 +30,7 @@ export const catalogFilterSchema = z.object({
     .transform((value) => value || undefined)
     .optional()
     .catch(undefined),
+  page: z.coerce.number().int().min(1).max(1000).catch(1),
   sort: z.enum(["newest", "price_asc", "price_desc"]).catch("newest"),
   minPrice: price,
   maxPrice: price,

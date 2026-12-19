@@ -1,14 +1,19 @@
 import type { MetadataRoute } from "next";
 
 import { getPublishedPosts } from "@/features/blog/queries";
-import { getSitemapProducts } from "@/features/catalog/queries";
+import {
+  getPublishedSpecies,
+  getSitemapProducts,
+} from "@/features/catalog/queries";
+import { speciesPages } from "@/features/catalog/species-pages";
 import { absoluteUrl } from "@/lib/seo";
 
 // Built on each request, so new products and posts show up straight away.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, posts] = await Promise.all([
+  const [products, posts, species] = await Promise.all([
     getSitemapProducts(),
     getPublishedPosts(),
+    getPublishedSpecies(),
   ]);
 
   return [
@@ -17,6 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl(`/catalog?category=${category}`),
       changeFrequency: "daily" as const,
       priority: 0.9,
+    })),
+    ...species.map((value) => ({
+      url: absoluteUrl(`/birds/${speciesPages[value].slug}`),
+      changeFrequency: "daily" as const,
+      priority: 0.85,
     })),
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.2 },
