@@ -20,6 +20,7 @@ import { ArrowDownIcon, ArrowUpIcon, ArrowUpDownIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   Table,
   TableBody,
@@ -44,6 +45,8 @@ export const dataTableFeatures = tableFeatures({
     text: sortFn_text,
   },
 });
+
+const pageSizes = [10, 20, 50, 100];
 
 type Props<TData extends object> = {
   columns: ColumnDef<typeof dataTableFeatures, TData>[];
@@ -142,7 +145,20 @@ export function DataTable<TData extends object>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end gap-4">
+      <div className="flex flex-wrap items-center justify-end gap-4">
+        <label className="type-body-sm flex items-center gap-2 text-muted-foreground">
+          Rows per page
+          <NativeSelect
+            value={table.state.pagination.pageSize}
+            onChange={(event) => table.setPageSize(Number(event.target.value))}
+          >
+            {pageSizes.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
         <span className="type-body-sm text-muted-foreground">
           Page {table.state.pagination.pageIndex + 1} of {pageCount}
         </span>

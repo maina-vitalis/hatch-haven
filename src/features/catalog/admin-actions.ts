@@ -7,7 +7,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { requireAdmin } from "@/features/auth/guard";
-import { createPhotoUpload } from "@/lib/r2";
+import { createPhotoUpload, deletePhotos } from "@/lib/r2";
 import { productSchema } from "./product-schema";
 import { ProductError, saveProduct } from "./save-product";
 import { sanitizeRichText } from "@/lib/sanitize-rich-text";
@@ -16,6 +16,13 @@ const publishSchema = z.object({
   productId: z.uuid(),
   isPublished: z.boolean(),
 });
+
+const featuredSchema = z.object({
+  productId: z.uuid(),
+  isFeatured: z.boolean(),
+});
+
+const deleteSchema = z.object({ productId: z.uuid() });
 
 const existingSchema = z
   .object({ id: z.uuid(), stockQty: z.number().int() })
@@ -47,6 +54,53 @@ export async function setPublished(input: unknown) {
     .where(eq(products.id, productId));
 
   refresh();
+}
+
+export async function setFeatured(input: unknown) {
+  await requireAdmin();
+  const { productId, isFeatured } = featuredSchema.parse(input);
+
+  await db
+    .update(products)
+    .set({ isFeatured })
+    .where(eq(products.id, productId));
+
+  refresh();
+}
+
+// Deletes the product, its bird or egg details (they cascade) and its photos.
+// A product that is in a customer's order cannot be deleted, so the order
+// history stays correct. Switch it off in the store instead.
+export async function deleteProduct(input: unknown): Promise<{ error?: string }> {
+  await requireAdmin();
+  const { productId } = deleteSchema.parse(input);
+
+  try {
+    const [deleted] = await db
+      .delete(products)
+      .where(eq(products.id, productId))
+      .returning({ images: products.images });
+
+    if (deleted) await deletePhotos(deleted.images);
+  } catch (error) {
+    const cause = error instanceof Error ? error.cause : undefined;
+
+    // 23503 is the Postgres code for a row that something else still uses.
+    if (cause && typeof cause === "object" && "code" in cause) {
+      if (cause.code === "23503") {
+        return {
+          error:
+            "This product is in a customer order, so it cannot be deleted. Turn off \"In Store\" to hide it instead.",
+        };
+      }
+    }
+
+    console.error("deleteProduct failed", error);
+    return { error: "We could not delete this product. Please try again." };
+  }
+
+  refresh();
+  return {};
 }
 
 export async function requestPhotoUpload(input: unknown) {

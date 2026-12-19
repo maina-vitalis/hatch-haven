@@ -24,12 +24,12 @@
   {
     "sku": "HH-BRD-103",
     "slug": "ayem-cemani",
-    "name": "Ayem Cemani",
+    "name": "Ayam Cemani",
     "description": "Ayam Cemani chickens originate from Indonesia.\n\nDescription:\nThey are rare black chickens with black feathers, skin, beak, legs, and even dark meat. They are calm, hardy, and do well in free-range areas. They are mostly kept for their unique, eye-catching appearance.\n\nIdeal purpose: Meat & Eggs.",
     "priceKes": 30000,
     "stockQty": 7,
     "species": "poultry",
-    "breed": "Ayem Cemani",
+    "breed": "Ayam Cemani",
     "sex": "bonded_pair"
   },
   {
@@ -96,17 +96,6 @@
     "stockQty": 5,
     "species": "poultry",
     "breed": "Booted Bantam",
-    "sex": "unsexed"
-  },
-  {
-    "sku": "HH-BRD-110",
-    "slug": "buff-brahma",
-    "name": "Buff Brahma",
-    "description": "The Buff Brahma is a large, gentle, and impressive chicken breed known for its warm golden-buff feathers, black tail highlights, and feathered legs. It has a calm, friendly temperament and is often called the “gentle giant” of the poultry world.\nBuff Brahmas are hardy birds that do well in different climates, grow to a big size, and lay medium brown eggs. Their striking appearance and peaceful nature make them perfect for ornamental collections, breeding, and farm display.\n\nIdeal purpose: 5 Months.",
-    "priceKes": 20000,
-    "stockQty": 7,
-    "species": "poultry",
-    "breed": "Buff Brahma",
     "sex": "unsexed"
   },
   {
@@ -178,12 +167,12 @@
   {
     "sku": "HH-BRD-117",
     "slug": "frill-back",
-    "name": "FRILL BACK",
+    "name": "Frill Back",
     "description": "The breed is known for the frill or curls on the wing shield feathers. The feather curl should also be present at the ends of the foot feathers or muffs.\n\nIdeal purpose: ORNAMENTAL. Origin: ASIA.",
     "priceKes": 35000,
     "stockQty": 10,
     "species": "pigeon",
-    "breed": "FRILL BACK",
+    "breed": "Frill Back",
     "sex": "unsexed"
   },
   {
@@ -209,17 +198,6 @@
     "sex": "unsexed"
   },
   {
-    "sku": "HH-BRD-120",
-    "slug": "golden-sebright-bantam",
-    "name": "Golden Sebright Bantam",
-    "description": "Golden Sebright Bantams originate from England.\nThey are tiny, ornamental chickens with striking golden feathers edged in black, giving a laced appearance. They are friendly, active, and mainly kept for show or decoration rather than meat or eggs. Being true bantams, they are naturally small and hardy but need careful management due to their delicate size.\n\nIdeal purpose: Meat & Eggs.",
-    "priceKes": 20000,
-    "stockQty": 4,
-    "species": "poultry",
-    "breed": "Golden Sebright Bantam",
-    "sex": "unsexed"
-  },
-  {
     "sku": "HH-BRD-121",
     "slug": "indian-blue-peacock",
     "name": "Indian Blue Peacock",
@@ -239,17 +217,6 @@
     "stockQty": 5,
     "species": "waterfowl",
     "breed": "Indian Runner Ducks",
-    "sex": "unsexed"
-  },
-  {
-    "sku": "HH-BRD-123",
-    "slug": "jacobin",
-    "name": "Jacobin",
-    "description": "The Jacobin Pigeon is best known for the feathered hood it displays over its head that breaks down into three parts called the hood, the mane and the chain\n\nIdeal purpose: ornamental. Origin: india.",
-    "priceKes": 35000,
-    "stockQty": 10,
-    "species": "pigeon",
-    "breed": "Jacobin",
     "sex": "unsexed"
   },
   {

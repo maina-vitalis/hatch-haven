@@ -126,10 +126,28 @@ export const getProductBySlug = cache((slug: string) =>
   }),
 );
 
-//Get featured birds
-export function getFeaturedBirds() {
+export const FEATURED_LIMIT = 6;
+
+// The birds the admin ticked "Feature on the home page" for. Until any are
+// ticked, the home page shows the three newest birds so it is never empty.
+export async function getFeaturedBirds() {
+  const inStock = {
+    isPublished: true,
+    category: "bird",
+    stockQty: { gt: 0 },
+  } as const;
+
+  const featured = await db.query.products.findMany({
+    where: { ...inStock, isFeatured: true },
+    with: { birdDetails: true, hatchingEggBatch: true },
+    orderBy: { createdAt: "desc" },
+    limit: FEATURED_LIMIT,
+  });
+
+  if (featured.length > 0) return featured;
+
   return db.query.products.findMany({
-    where: { isPublished: true, category: "bird", stockQty: { gt: 0 } },
+    where: inStock,
     with: { birdDetails: true, hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: 3,

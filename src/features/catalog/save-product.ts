@@ -20,9 +20,25 @@ function createSlug(text: string) {
 }
 
 export async function saveProduct(input: ProductInput, existing?: Existing) {
-  const { name, sku, description, priceKes, stockQty, images, isPublished } =
-    input;
-  const values = { name, sku, description, priceKes, images, isPublished };
+  const {
+    name,
+    sku,
+    description,
+    priceKes,
+    stockQty,
+    images,
+    isPublished,
+    isFeatured,
+  } = input;
+  const values = {
+    name,
+    sku,
+    description,
+    priceKes,
+    images,
+    isPublished,
+    isFeatured,
+  };
 
   const removedPhotos = await db.transaction(async (tx) => {
     let productId: string;

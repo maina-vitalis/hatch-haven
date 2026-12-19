@@ -53,6 +53,7 @@ export function ProductForm({ product }: { product?: Product }) {
       category,
       images: photos,
       isPublished: formData.has("isPublished"),
+      isFeatured: formData.has("isFeatured"),
     };
     const result = productSchema.safeParse(input);
 
@@ -266,6 +267,16 @@ export function ProductForm({ product }: { product?: Product }) {
             className="size-4 accent-primary"
           />
           Show in the store
+        </label>
+
+        <label className="type-body-md flex items-center gap-3">
+          <input
+            type="checkbox"
+            name="isFeatured"
+            defaultChecked={product?.isFeatured ?? false}
+            className="size-4 accent-primary"
+          />
+          Feature on the home page
         </label>
 
         {formError && (

@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 import { categoryLabels, sexLabels } from "../labels";
 import type { getAllProducts } from "../queries";
+import { DeleteProductButton } from "./delete-product-button";
+import { FeatureSwitch } from "./feature-switch";
 import { PublishSwitch } from "./publish-switch";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -113,21 +115,36 @@ const columns = helper.columns([
   }),
 
   helper.display({
+    id: "featured",
+    header: "Featured",
+    cell: ({ row: { original: product } }) => (
+      <FeatureSwitch
+        productId={product.id}
+        name={product.name}
+        isFeatured={product.isFeatured}
+      />
+    ),
+  }),
+
+  helper.display({
     id: "actions",
     header: "Action",
     cell: ({ row: { original: product } }) => (
-      <Button
-        variant="outline"
-        nativeButton={false}
-        render={
-          <Link
-            href={`/admin/products/${product.id}`}
-            aria-label={`Edit ${product.name}`}
-          />
-        }
-      >
-        Edit
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={
+            <Link
+              href={`/admin/products/${product.id}`}
+              aria-label={`Edit ${product.name}`}
+            />
+          }
+        >
+          Edit
+        </Button>
+        <DeleteProductButton productId={product.id} name={product.name} />
+      </div>
     ),
   }),
 ]);

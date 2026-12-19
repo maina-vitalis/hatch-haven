@@ -14,6 +14,10 @@ const renamedProducts = {
   "golden-patridge-brahma": "golden-partridge-brahma",
   "red-buorbon-turkey": "red-bourbon-turkey",
   cupuchine: "capuchine",
+  // Duplicates of the pair listings, now deleted.
+  jacobin: "jacobin-pigeon-pair-hh-brd-001",
+  "buff-brahma": "buff-brahma-chicken-pair-hh-bra-001",
+  "golden-sebright-bantam": "golden-sebright-bantam-pair-hh-seb-002",
 };
 
 const nextConfig: NextConfig = {

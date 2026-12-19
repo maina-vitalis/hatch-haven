@@ -50,6 +50,8 @@ export const products = pgTable(
     stockQty: integer("stock_qty").default(0).notNull(),
     images: jsonb("images").$type<string[]>().default([]).notNull(),
     isPublished: boolean("is_published").default(false).notNull(),
+    // Chosen in admin to appear on the home page.
+    isFeatured: boolean("is_featured").default(false).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

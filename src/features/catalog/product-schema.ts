@@ -37,6 +37,7 @@ const base = z.object({
   stockQty: wholeNumber(0),
   images: z.array(z.string()).max(6, "Use up to 6 photos."),
   isPublished: z.boolean(),
+  isFeatured: z.boolean(),
 });
 
 export const productSchema = z.discriminatedUnion("category", [
