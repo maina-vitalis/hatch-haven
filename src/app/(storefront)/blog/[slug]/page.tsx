@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -77,7 +77,7 @@ async function Post({ params }: Props) {
 
       {post.coverImage && (
         <div className="relative aspect-video overflow-hidden border bg-muted">
-          <Image
+          <FadeImage
             src={post.coverImage}
             alt=""
             fill

@@ -14,8 +14,8 @@ export async function FeaturedBirds() {
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {birds.map((bird) => (
-        <ProductCard key={bird.id} product={bird} />
+      {birds.map((bird, index) => (
+        <ProductCard key={bird.id} product={bird} priority={index < 3} />
       ))}
     </div>
   );

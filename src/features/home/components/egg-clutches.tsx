@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 import Link from "next/link";
 import { ArrowRightIcon, EggIcon } from "lucide-react";
 
@@ -41,7 +41,7 @@ export async function EggClutches() {
             >
               <div className="relative flex aspect-square items-center justify-center overflow-hidden border bg-muted">
                 {batch.images[0] ? (
-                  <Image
+                  <FadeImage
                     src={batch.images[0]}
                     alt={batch.name}
                     fill

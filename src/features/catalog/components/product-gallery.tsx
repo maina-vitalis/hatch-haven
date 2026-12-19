@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 import { BirdIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function ProductGallery({ images, name }: Props) {
     <div className="flex flex-col gap-3">
       <div className="relative flex aspect-square items-center justify-center overflow-hidden border bg-muted">
         {current ? (
-          <Image
+          <FadeImage
             key={current}
             src={current}
             alt={name}
@@ -47,7 +47,7 @@ export function ProductGallery({ images, name }: Props) {
                     : "border-transparent opacity-75 hover:opacity-100",
                 )}
               >
-                <Image
+                <FadeImage
                   src={url}
                   alt=""
                   fill

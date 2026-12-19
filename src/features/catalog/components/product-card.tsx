@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 import Link from "next/link";
 import { BirdIcon } from "lucide-react";
 
@@ -7,7 +7,14 @@ import { formatAge, formatKes } from "@/lib/format";
 import type { CatalogProduct } from "../queries";
 import { sexLabels } from "@/features/catalog/labels";
 
-export function ProductCard({ product }: { product: CatalogProduct }) {
+// priority loads the photo right away. Use it for the first row on a page.
+export function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: CatalogProduct;
+  priority?: boolean;
+}) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
   const inStock = product.stockQty > 0;
 
@@ -19,10 +26,11 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
       <div className="flex flex-col gap-2">
         <div className="relative flex aspect-square items-center justify-center overflow-hidden border bg-muted">
           {product.images[0] ? (
-            <Image
+            <FadeImage
               src={product.images[0]}
               alt={product.name}
               fill
+              preload={priority}
               sizes="(min-width: 1280px) 300px, 50vw"
               className="object-cover"
             />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/fade-image";
 import Link from "next/link";
 import { NewspaperIcon } from "lucide-react";
 
@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: BlogPost }) {
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden border bg-muted">
         {post.coverImage ? (
-          <Image
+          <FadeImage
             src={post.coverImage}
             alt=""
             fill
