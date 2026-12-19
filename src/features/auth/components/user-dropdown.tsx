@@ -39,6 +39,9 @@ export function UserDropdown({ name, isAdmin }: Props) {
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{name}</DropdownMenuLabel>
+          <DropdownMenuItem render={<Link href="/account" />}>
+            My Account
+          </DropdownMenuItem>
           <DropdownMenuItem render={<Link href="/orders" />}>
             My Orders
           </DropdownMenuItem>

@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
         "/api/",
         "/checkout",
         "/orders",
+        "/account",
         "/sign-in",
         "/sign-up",
         "/forgot-password",
