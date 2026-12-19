@@ -20,9 +20,13 @@ const helper = createColumnHelper<typeof dataTableFeatures, Product>();
 
 function getDetails({ birdDetails: bird, hatchingEggBatch: eggs }: Product) {
   if (bird) {
-    return [bird.breed, sexLabels[bird.sex], formatAge(bird.hatchedOn)].join(
-      " · ",
-    );
+    return [
+      bird.breed,
+      sexLabels[bird.sex],
+      bird.hatchedOn ? formatAge(bird.hatchedOn) : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
 
   if (eggs) return `${eggs.breed} · Minimum ${eggs.minOrderEggs}`;

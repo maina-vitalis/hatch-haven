@@ -16,6 +16,10 @@ const speciesOptions = [
   { value: "pheasant", label: "Ornamental Pheasants" },
   { value: "poultry", label: "Poultry" },
   { value: "waterfowl", label: "Waterfowl" },
+  { value: "parrot", label: "Parrots" },
+  { value: "turkey", label: "Turkeys" },
+  { value: "guinea_fowl", label: "Guinea Fowl" },
+  { value: "crane", label: "Cranes" },
 ] as const;
 
 const sortOptions = [

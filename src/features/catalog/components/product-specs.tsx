@@ -11,7 +11,7 @@ export function ProductSpecs({ product }: { product: CatalogProduct }) {
     specs.push(
       ["Breed", bird.breed],
       ["Sex", sexLabels[bird.sex]],
-      ["Hatch Date", formatDate(bird.hatchedOn)],
+      ["Hatch Date", bird.hatchedOn ? formatDate(bird.hatchedOn) : "Ask us"],
       ["Age", formatAge(bird.hatchedOn)],
       ["Vaccination", bird.vaccinationNotes ?? "Ask us for records"],
     );

@@ -17,4 +17,8 @@ export const speciesLabels = {
   pheasant: "Ornamental Pheasant",
   poultry: "Poultry",
   waterfowl: "Waterfowl",
+  parrot: "Parrot",
+  turkey: "Turkey",
+  guinea_fowl: "Guinea Fowl",
+  crane: "Crane",
 };

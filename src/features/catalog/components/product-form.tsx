@@ -218,9 +218,9 @@ export function ProductForm({ product }: { product?: Product }) {
           <>
             <div className="grid items-start gap-6 sm:grid-cols-3">
               {select("sex", "Sex", sexLabels, bird?.sex)}
-              {text("hatchedOn", "Hatched On", {
+              {text("hatchedOn", "Hatched On (Optional)", {
                 type: "date",
-                defaultValue: bird?.hatchedOn,
+                defaultValue: bird?.hatchedOn ?? "",
               })}
               {text("ringNumber", "Ring Number (Optional)", {
                 defaultValue: bird?.ringNumber ?? "",

@@ -6,7 +6,17 @@ const price = z.coerce.number().int().positive().optional().catch(undefined);
 export const catalogFilterSchema = z.object({
   category: z.enum(["bird", "hatching_egg", "supply"]).catch("bird"),
   species: z
-    .enum(["pigeon", "peafowl", "pheasant", "poultry", "waterfowl"])
+    .enum([
+      "pigeon",
+      "peafowl",
+      "pheasant",
+      "poultry",
+      "waterfowl",
+      "parrot",
+      "turkey",
+      "guinea_fowl",
+      "crane",
+    ])
     .optional()
     .catch(undefined),
   sex: z

@@ -24,6 +24,10 @@ export const species = pgEnum("species", [
   "pheasant",
   "poultry",
   "waterfowl",
+  "parrot",
+  "turkey",
+  "guinea_fowl",
+  "crane",
 ]);
 
 export const birdSex = pgEnum("bird_sex", [
@@ -67,7 +71,7 @@ export const birdDetails = pgTable("bird_details", {
   species: species("species").notNull(),
   breed: text("breed").notNull(),
   sex: birdSex("sex").notNull(),
-  hatchedOn: date("hatched_on").notNull(),
+  hatchedOn: date("hatched_on"),
   ringNumber: text("ring_number").unique(),
   vaccinationNotes: text("vaccination_notes"),
 });

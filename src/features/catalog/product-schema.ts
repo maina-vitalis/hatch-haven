@@ -13,6 +13,10 @@ const speciesSchema = z.enum([
   "pheasant",
   "poultry",
   "waterfowl",
+  "parrot",
+  "turkey",
+  "guinea_fowl",
+  "crane",
 ]);
 
 const wholeNumber = (min: number) =>
@@ -41,7 +45,9 @@ export const productSchema = z.discriminatedUnion("category", [
     species: speciesSchema,
     breed: requiredText,
     sex: z.enum(["male", "female", "bonded_pair", "unsexed"]),
-    hatchedOn: z.iso.date("Choose a date."),
+    hatchedOn: z
+      .union([z.iso.date("Choose a date."), z.literal("")])
+      .transform((value) => value || null),
     ringNumber: optionalText,
     vaccinationNotes: optionalText,
   }),

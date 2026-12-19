@@ -45,7 +45,10 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
             #{bird?.ringNumber ?? product.sku}
           </span>
           <span className="type-label-md">
-            {bird && `${sexLabels[bird.sex]} · ${formatAge(bird.hatchedOn)}`}
+            {bird &&
+              (bird.hatchedOn
+                ? `${sexLabels[bird.sex]} · ${formatAge(bird.hatchedOn)}`
+                : sexLabels[bird.sex])}
             {eggs && `Min. ${eggs.minOrderEggs} eggs`}
           </span>
         </div>

@@ -28,7 +28,7 @@ export async function GET() {
     "",
     "## Shop",
     "",
-    `- [Live Birds](${absoluteUrl("/catalog?category=bird")}): fancy pigeons, peafowl, pheasants, poultry and waterfowl`,
+    `- [Live Birds](${absoluteUrl("/catalog?category=bird")}): fancy pigeons, peafowl, pheasants, poultry, waterfowl, parrots, turkeys, guinea fowl and cranes`,
     `- [Fertile Hatching Eggs](${absoluteUrl("/catalog?category=hatching_egg")}): priced per egg, with a minimum order`,
     `- [Coop & Feed Supplies](${absoluteUrl("/catalog?category=supply")}): feed, drinkers, nest bowls and crates`,
     "",

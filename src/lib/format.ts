@@ -2,7 +2,8 @@ export function formatKes(amount: number) {
   return `KES ${amount.toLocaleString("en-KE")}`;
 }
 
-export function formatAge(hatchedOn: string) {
+export function formatAge(hatchedOn: string | null) {
+  if (!hatchedOn) return "Age on request";
   const hatched = new Date(hatchedOn);
   const now = new Date();
 

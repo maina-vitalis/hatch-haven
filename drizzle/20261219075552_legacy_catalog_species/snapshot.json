@@ -1,0 +1,69 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a9b68f4f-016f-4698-8535-4cc59af9c54c",
+  "prevIds": [
+    "d1846992-f13b-44cc-809e-c89b1c2b594c"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "species"
+      ],
+      "writes": [
+        "s|enum|public.species"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "bird_details",
+        "hatched_on"
+      ],
+      "writes": [
+        "s|colprop|public.bird_details.hatched_on.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.bird_details",
+        "n|sch|public",
+        "n|col|public.bird_details.hatched_on"
+      ],
+      "sqlHash": "fe81f90cf3653757"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"species\"]",
+      "set": {
+        "values": [
+          "pigeon",
+          "peafowl",
+          "pheasant",
+          "poultry",
+          "waterfowl",
+          "parrot",
+          "turkey",
+          "guinea_fowl",
+          "crane"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"bird_details\",\"hatched_on\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}
