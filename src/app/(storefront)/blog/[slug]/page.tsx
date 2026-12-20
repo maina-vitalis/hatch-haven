@@ -79,7 +79,7 @@ async function Post({ params }: Props) {
         <div className="relative aspect-video overflow-hidden border bg-muted">
           <FadeImage
             src={post.coverImage}
-            alt=""
+            alt={`Cover photo for ${post.title}`}
             fill
             loading="eager"
             fetchPriority="high"
