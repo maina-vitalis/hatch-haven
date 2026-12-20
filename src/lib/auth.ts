@@ -31,6 +31,7 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     // A password reset signs the account out everywhere else.
     revokeSessionsOnPasswordReset: true,
+    minPasswordLength: 10,
   },
 
   emailVerification: {

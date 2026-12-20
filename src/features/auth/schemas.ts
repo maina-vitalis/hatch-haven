@@ -11,7 +11,7 @@ export const signUpSchema = z.object({
   email: z.email("Enter a valid email address."),
   password: z
     .string()
-    .min(8, "Use at least 8 characters.")
+    .min(10, "Use at least 10 characters.")
     .max(128, "Use 128 characters or fewer."),
 });
 
@@ -20,7 +20,7 @@ export const newPasswordSchema = z
     otp: z.string().regex(/^\d{6}$/, "Enter the 6-digit code."),
     password: z
       .string()
-      .min(8, "Use at least 8 characters.")
+      .min(10, "Use at least 10 characters.")
       .max(128, "Use 128 characters or fewer."),
     confirmPassword: z.string(),
   })
@@ -42,7 +42,7 @@ export const changePasswordSchema = z
     currentPassword: z.string().min(1, "Enter your current password."),
     newPassword: z
       .string()
-      .min(8, "Use at least 8 characters.")
+      .min(10, "Use at least 10 characters.")
       .max(128, "Use 128 characters or fewer."),
     confirmPassword: z.string(),
     signOutOthers: z.boolean(),
