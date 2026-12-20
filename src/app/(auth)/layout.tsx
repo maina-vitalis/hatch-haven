@@ -5,7 +5,7 @@ import Link from "next/link";
 import React from "react";
 
 import { site } from "@/lib/site";
-import peacock from "./../../../public/assets/parrot2.jpg";
+import cockatoos from "./../../../public/assets/parrot2.jpg";
 
 // Sign-in pages have nothing to find in search.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -16,18 +16,19 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid flex-1 grid-rows-[auto_1fr] lg:grid-cols-12 lg:grid-rows-1">
-      <aside className="relative h-56 overflow-hidden lg:col-span-9 lg:h-auto">
+    <div className="grid flex-1 lg:grid-cols-[1fr_28rem] xl:grid-cols-[1fr_32rem]">
+      {/* The photo is decoration: phones and tablets go straight to the form. */}
+      <aside className="relative hidden overflow-hidden lg:block">
         <Image
-          src={peacock}
-          alt="Blue peacock with its tail feathers fanned out"
+          src={cockatoos}
+          alt="Two sulphur-crested cockatoos with their yellow crests raised"
           fill
           preload
-          sizes="(min-width: 1024px) 58vw, 100vw"
+          sizes="(min-width: 1280px) calc(100vw - 32rem), calc(100vw - 28rem)"
           className="object-cover"
         />
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/85 via-black/25 to-transparent p-6 lg:p-8">
-          <div className="hidden max-w-lg flex-col gap-2 text-white lg:flex">
+          <div className="flex max-w-lg flex-col gap-2 text-white">
             <p className="type-mono-sm tracking-wider uppercase">
               {site.location}, Kenya
             </p>
@@ -42,7 +43,7 @@ export default function AuthLayout({
         </div>
       </aside>
 
-      <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 lg:col-span-3 lg:p-8">
+      <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 lg:p-8">
         <Link
           href="/"
           className="type-label-md flex items-center gap-1 self-end text-muted-foreground hover:text-primary"
