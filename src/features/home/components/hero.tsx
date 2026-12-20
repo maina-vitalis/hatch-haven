@@ -16,7 +16,7 @@ export function Hero() {
             {site.location}, Kenya
           </span>
           <h1 className="type-display text-balance">
-            Pedigreed Fancy Pigeons &amp; Ornamental Fowl, Bred with Care
+            Fancy Pigeons &amp; Ornamental Fowl, Bred with Care
           </h1>
           <p className="type-body-lg max-w-prose text-muted-foreground">
             Healthy birds with a 48-hour live-arrival guarantee. Delivered in

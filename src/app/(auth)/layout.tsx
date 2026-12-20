@@ -32,7 +32,7 @@ export default function AuthLayout({
               {site.location}, Kenya
             </p>
             <p className="type-headline-lg text-balance">
-              Pedigreed fancy pigeons &amp; ornamental fowl, bred with verified
+              Fancy pigeons &amp; ornamental fowl, raised with daily
               care.
             </p>
             <p className="type-body-md text-white/90">

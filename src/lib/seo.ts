@@ -9,7 +9,7 @@ export const siteUrl = (
 // computer tell every crawler to stay away. Set SITE_INDEXABLE=true at launch.
 export const isIndexable = process.env.SITE_INDEXABLE === "true";
 
-export const siteDescription = `Pedigreed fancy birds, fertile hatching eggs and aviary supplies from our farm in ${site.location}. Delivered across Kenya or collected at the farm.`;
+export const siteDescription = `Fancy birds, fertile hatching eggs and aviary supplies from our farm in ${site.location}. Delivered across Kenya or collected at the farm.`;
 
 export function absoluteUrl(path: string) {
   return path.startsWith("http") ? path : `${siteUrl}${path}`;
