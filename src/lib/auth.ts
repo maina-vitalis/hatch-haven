@@ -1,7 +1,7 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
-import { admin, emailOTP } from "better-auth/plugins";
+import { admin, emailOTP, haveIBeenPwned } from "better-auth/plugins";
 import { Resend } from "resend";
 
 import { db } from "@/db";
@@ -86,6 +86,10 @@ export const auth = betterAuth({
       },
     }),
     admin({ defaultRole: "customer" }),
+    haveIBeenPwned({
+      customPasswordCompromisedMessage:
+        "This password has appeared in a data breach. Please choose a different one.",
+    }),
     nextCookies(),
   ],
 });
