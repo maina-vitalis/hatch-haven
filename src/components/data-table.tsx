@@ -53,6 +53,9 @@ type Props<TData extends object> = {
   data: TData[];
   getRowId: (row: TData) => string;
   searchLabel: string;
+  // The server already filtered, sorted and cut this page: hide the search
+  // box, sorting and pager, which would only see the rows on this page.
+  serverPaged?: boolean;
 };
 
 const sortIcons = { asc: ArrowUpIcon, desc: ArrowDownIcon };
@@ -63,6 +66,7 @@ export function DataTable<TData extends object>({
   data,
   getRowId,
   searchLabel,
+  serverPaged = false,
 }: Props<TData>) {
   const table = useTable({
     features: dataTableFeatures,
@@ -72,24 +76,29 @@ export function DataTable<TData extends object>({
     globalFilterFn: "includesString",
     // Keep the same page open after a row is updated.
     autoResetPageIndex: false,
-    initialState: { pagination: { pageIndex: 0, pageSize: 20 } },
+    enableSorting: !serverPaged,
+    initialState: {
+      pagination: { pageIndex: 0, pageSize: serverPaged ? 1000 : 20 },
+    },
   });
 
   const rows = table.getRowModel().rows;
   const pageCount = Math.max(table.getPageCount(), 1);
   return (
     <div className="flex flex-col gap-4">
-      <Input
-        type="search"
-        aria-label={searchLabel}
-        placeholder={searchLabel}
-        value={table.state.globalFilter ?? ""}
-        onChange={(event) => {
-          table.setGlobalFilter(event.target.value);
-          table.setPageIndex(0);
-        }}
-        className="h-10 max-w-sm"
-      />
+      {!serverPaged && (
+        <Input
+          type="search"
+          aria-label={searchLabel}
+          placeholder={searchLabel}
+          value={table.state.globalFilter ?? ""}
+          onChange={(event) => {
+            table.setGlobalFilter(event.target.value);
+            table.setPageIndex(0);
+          }}
+          className="h-10 max-w-sm"
+        />
+      )}
       <div className="border bg-card">
         <Table>
           <TableHeader>
@@ -145,38 +154,40 @@ export function DataTable<TData extends object>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex flex-wrap items-center justify-end gap-4">
-        <label className="type-body-sm flex items-center gap-2 text-muted-foreground">
-          Rows per page
-          <NativeSelect
-            value={table.state.pagination.pageSize}
-            onChange={(event) => table.setPageSize(Number(event.target.value))}
+      {!serverPaged && (
+        <div className="flex flex-wrap items-center justify-end gap-4">
+          <label className="type-body-sm flex items-center gap-2 text-muted-foreground">
+            Rows per page
+            <NativeSelect
+              value={table.state.pagination.pageSize}
+              onChange={(event) => table.setPageSize(Number(event.target.value))}
+            >
+              {pageSizes.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </NativeSelect>
+          </label>
+          <span className="type-body-sm text-muted-foreground">
+            Page {table.state.pagination.pageIndex + 1} of {pageCount}
+          </span>
+          <Button
+            variant="outline"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.previousPage()}
           >
-            {pageSizes.map((size) => (
-              <option key={size} value={size}>
-                {size}
-              </option>
-            ))}
-          </NativeSelect>
-        </label>
-        <span className="type-body-sm text-muted-foreground">
-          Page {table.state.pagination.pageIndex + 1} of {pageCount}
-        </span>
-        <Button
-          variant="outline"
-          disabled={!table.getCanPreviousPage()}
-          onClick={() => table.previousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant="outline"
-          disabled={!table.getCanNextPage()}
-          onClick={() => table.nextPage()}
-        >
-          Next
-        </Button>
-      </div>
+            Previous
+          </Button>
+          <Button
+            variant="outline"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.nextPage()}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

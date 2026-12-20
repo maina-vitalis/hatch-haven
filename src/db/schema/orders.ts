@@ -66,6 +66,7 @@ export const orders = pgTable(
   },
   (table) => [
     index("orders_user_id_idx").on(table.userId),
+    index("orders_status_idx").on(table.status),
     check(
       "orders_total_matches",
       sql`${table.totalKes} = ${table.subtotalKes} + ${table.shippingKes}`,

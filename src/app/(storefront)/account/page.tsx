@@ -29,7 +29,10 @@ export default function AccountPage() {
 }
 
 async function Account() {
-  const [account, orders] = await Promise.all([getAccount(), getMyOrders()]);
+  const [account, { orders, all }] = await Promise.all([
+    getAccount(),
+    getMyOrders({ page: 1 }, RECENT_ORDERS),
+  ]);
 
   return (
     <>
@@ -53,13 +56,13 @@ async function Account() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="type-title-lg">Recent Orders</h2>
-          {orders.length > RECENT_ORDERS && (
+          {all > RECENT_ORDERS && (
             <Button
               variant="outline"
               nativeButton={false}
               render={<Link href="/orders" />}
             >
-              View All {orders.length} Orders
+              View All {all} Orders
             </Button>
           )}
         </div>
@@ -74,9 +77,7 @@ async function Account() {
             </Button>
           </div>
         ) : (
-          orders
-            .slice(0, RECENT_ORDERS)
-            .map((order) => <OrderCard key={order.id} order={order} />)
+          orders.map((order) => <OrderCard key={order.id} order={order} />)
         )}
       </section>
     </>

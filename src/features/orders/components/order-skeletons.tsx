@@ -41,3 +41,28 @@ export function OrdersSkeleton({ count = 3 }) {
     </Loading>
   );
 }
+
+// Same shape as the /orders page: status tabs, then compact rows.
+export function OrderListSkeleton({ rows = 6 }) {
+  return (
+    <Loading label="Loading orders" className="flex flex-col gap-4">
+      <div className="flex gap-2">
+        {Array.from({ length: 4 }, (_, index) => (
+          <Skeleton key={index} className="h-10 w-28" />
+        ))}
+      </div>
+      <div className="divide-y border bg-card">
+        {Array.from({ length: rows }, (_, index) => (
+          <div key={index} className="flex items-center gap-4 p-4">
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-4 w-64 max-w-full" />
+            </div>
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="h-7 w-28" />
+          </div>
+        ))}
+      </div>
+    </Loading>
+  );
+}

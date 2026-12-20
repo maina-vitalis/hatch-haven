@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { orderStatuses } from "./constants";
+
 // Accepts 0712..., 712..., 254712... and +254712..., and returns 254712...
 export const kenyanPhoneSchema = z
   .string()
@@ -33,3 +35,19 @@ export const checkoutSchema = z
   );
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
+
+// The ?status=&q=&page= filters on the order lists. Bad values fall back to
+// the defaults instead of failing the page.
+export const orderListSchema = z.object({
+  status: z.enum(orderStatuses).optional().catch(undefined),
+  q: z
+    .string()
+    .trim()
+    .max(60)
+    .transform((value) => value || undefined)
+    .optional()
+    .catch(undefined),
+  page: z.coerce.number().int().min(1).max(10_000).catch(1),
+});
+
+export type OrderListFilters = z.infer<typeof orderListSchema>;

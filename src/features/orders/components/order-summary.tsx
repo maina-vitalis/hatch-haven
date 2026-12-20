@@ -5,6 +5,7 @@ import type { getMyOrder } from "../queries";
 import { PayButton } from "./pay-button";
 import { PaymentWatcher } from "./payment-watcher";
 import { RetryButton } from "./retry-button";
+import { OrderProgress } from "./order-progress";
 import { OrderStatus } from "./order-status";
 
 type Order = NonNullable<Awaited<ReturnType<typeof getMyOrder>>>;
@@ -16,10 +17,10 @@ export function OrderSummary({ order }: { order: Order }) {
     <section className="flex flex-col gap-6 border bg-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="type-headline-md">Order {order.orderNumber}</h1>
-        <span className="type-label-md bg-warning-muted px-2 py-1 text-warning-muted-foreground">
-          <OrderStatus status={order.status} />{" "}
-        </span>
+        <OrderStatus status={order.status} />
       </div>
+
+      <OrderProgress status={order.status} />
 
       {order.status === "pending_payment" && paymentStatus === "pending" && (
         <div className="border border-primary bg-primary-muted p-4">

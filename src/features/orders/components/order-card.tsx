@@ -5,18 +5,14 @@ import { BirdIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { formatDate, formatKes } from "@/lib/format";
-import { cn } from "@/lib/utils";
 
-import { orderStatusLabels } from "../constants";
 import type { getMyOrders } from "../queries";
+import { OrderProgress } from "./order-progress";
 import { OrderStatus } from "./order-status";
 
-type Order = Awaited<ReturnType<typeof getMyOrders>>[number];
-
-const steps = ["paid", "preparing", "dispatched", "completed"] as const;
+type Order = Awaited<ReturnType<typeof getMyOrders>>["orders"][number];
 
 export function OrderCard({ order }: { order: Order }) {
-  const currentStep = steps.findIndex((step) => step === order.status);
   const payment = order.payments[0];
   const receipt = payment?.reference ?? payment?.mpesaReceiptNumber;
 
@@ -66,24 +62,7 @@ export function OrderCard({ order }: { order: Order }) {
         ))}
       </ul>
 
-      {currentStep >= 0 && (
-        <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {steps.map((step, index) => (
-            <li
-              key={step}
-              aria-current={index === currentStep ? "step" : undefined}
-              className={cn(
-                "type-label-sm border-t-2 pt-2",
-                index <= currentStep
-                  ? "border-primary text-foreground"
-                  : "text-muted-foreground",
-              )}
-            >
-              {index + 1}. {orderStatusLabels[step]}
-            </li>
-          ))}
-        </ol>
-      )}
+      <OrderProgress status={order.status} />
 
       <div className="flex items-center justify-between border-t pt-4">
         <span className="type-mono-md">{formatKes(order.totalKes)}</span>

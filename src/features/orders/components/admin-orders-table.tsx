@@ -10,7 +10,7 @@ import type { getAllOrders } from "../queries";
 import { AdminOrderActions } from "./admin-order-actions";
 import { OrderStatus } from "./order-status";
 
-type Order = Awaited<ReturnType<typeof getAllOrders>>[number];
+type Order = Awaited<ReturnType<typeof getAllOrders>>["orders"][number];
 
 const helper = createColumnHelper<typeof dataTableFeatures, Order>();
 
@@ -19,6 +19,11 @@ const columns = helper.columns([
   helper.accessor("orderNumber", {
     header: "Order",
     cell: ({ getValue }) => <span className="type-mono-sm">{getValue()}</span>,
+  }),
+  helper.accessor((order) => orderStatusLabels[order.status], {
+    id: "status",
+    header: "Status",
+    cell: ({ row }) => <OrderStatus status={row.original.status} />,
   }),
   helper.accessor("createdAt", {
     header: "Date",
@@ -90,11 +95,6 @@ const columns = helper.columns([
       <span className="type-mono-sm">{formatKes(getValue())}</span>
     ),
   }),
-  helper.accessor((order) => orderStatusLabels[order.status], {
-    id: "status",
-    header: "Status",
-    cell: ({ row }) => <OrderStatus status={row.original.status} />,
-  }),
   helper.display({
     id: "actions",
     header: "Action",
@@ -115,6 +115,7 @@ export function AdminOrdersTable({ orders }: { orders: Order[] }) {
       data={orders}
       getRowId={(order) => order.id}
       searchLabel="Search orders"
+      serverPaged
     />
   );
 }
