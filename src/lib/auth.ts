@@ -11,6 +11,21 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  // Counts live in Postgres so every Vercel instance shares them.
+  // Only active in production; `next dev` is never limited.
+  rateLimit: {
+    storage: "database",
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: 3 },
+      "/email-otp/send-verification-otp": { window: 60, max: 3 },
+      "/email-otp/request-password-reset": { window: 60, max: 3 },
+      "/email-otp/reset-password": { window: 60, max: 5 },
+      "/email-otp/verify-email": { window: 60, max: 5 },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
@@ -29,6 +44,7 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
   },
+
   plugins: [
     emailOTP({
       overrideDefaultEmailVerification: true,
