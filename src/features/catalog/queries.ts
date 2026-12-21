@@ -131,14 +131,10 @@ export const FEATURED_LIMIT = 6;
 // The birds the admin ticked "Feature on the home page" for. Until any are
 // ticked, the home page shows the three newest birds so it is never empty.
 export async function getFeaturedBirds() {
-  const inStock = {
-    isPublished: true,
-    category: "bird",
-    stockQty: { gt: 0 },
-  } as const;
+  const published = { isPublished: true, category: "bird" } as const;
 
   const featured = await db.query.products.findMany({
-    where: { ...inStock, isFeatured: true },
+    where: { ...published, isFeatured: true },
     with: { birdDetails: true, hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: FEATURED_LIMIT,
@@ -147,7 +143,7 @@ export async function getFeaturedBirds() {
   if (featured.length > 0) return featured;
 
   return db.query.products.findMany({
-    where: inStock,
+    where: published,
     with: { birdDetails: true, hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: 3,
@@ -172,10 +168,10 @@ export function getSitemapProducts() {
   });
 }
 
-// The newest egg batches in stock, for the home page.
+// The newest egg batches, sold out included, for the home page.
 export function getLatestEggBatches() {
   return db.query.products.findMany({
-    where: { isPublished: true, category: "hatching_egg", stockQty: { gt: 0 } },
+    where: { isPublished: true, category: "hatching_egg" },
     with: { hatchingEggBatch: true },
     orderBy: { createdAt: "desc" },
     limit: 2,

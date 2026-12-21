@@ -7,7 +7,7 @@ export async function FeaturedBirds() {
   if (birds.length === 0) {
     return (
       <p className="type-body-lg text-muted-foreground">
-        No birds are available right now. Please check back soon.
+        No birds are listed right now. Please check back soon.
       </p>
     );
   }

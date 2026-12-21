@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BirdIcon } from "lucide-react";
 
 import { formatAge, formatKes } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 import type { CatalogProduct } from "../queries";
 import { sexLabels } from "@/features/catalog/labels";
@@ -16,7 +17,9 @@ export function ProductCard({
   priority?: boolean;
 }) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
-  const inStock = product.stockQty > 0;
+  // Same rule as the Add to Crate button: an egg batch with fewer eggs left
+  // than the minimum order cannot be bought.
+  const inStock = product.stockQty >= (eggs?.minOrderEggs ?? 1);
 
   return (
     <Link
@@ -32,7 +35,7 @@ export function ProductCard({
               fill
               preload={priority}
               sizes="(min-width: 1280px) 300px, 50vw"
-              className="object-cover"
+              className={cn("object-cover", !inStock && "grayscale")}
             />
           ) : (
             <BirdIcon className="size-8 text-muted-foreground sm:size-12" />
@@ -65,7 +68,12 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-col gap-1 border-t pt-2 sm:flex-row sm:items-center sm:justify-between">
-        <span className="type-mono-md">
+        <span
+          className={cn(
+            "type-mono-md",
+            !inStock && "text-muted-foreground line-through",
+          )}
+        >
           {formatKes(product.priceKes)}
           {eggs && " / egg"}
         </span>

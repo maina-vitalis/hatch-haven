@@ -14,7 +14,7 @@ import { ProductDescription } from "./product-description";
 
 export function ProductDetail({ product }: { product: CatalogProduct }) {
   const { birdDetails: bird, hatchingEggBatch: eggs } = product;
-  const inStock = product.stockQty > 0;
+  const inStock = product.stockQty >= (eggs?.minOrderEggs ?? 1);
   const reference = `#${bird?.ringNumber ?? product.sku}`;
   const message = `Hello, I am interested in ${product.name} (${reference}).`;
   const whatsappUrl = `https://wa.me/${process.env.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
