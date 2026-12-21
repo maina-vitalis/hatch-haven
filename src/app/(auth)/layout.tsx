@@ -5,7 +5,7 @@ import Link from "next/link";
 import React from "react";
 
 import { site } from "@/lib/site";
-import cockatoos from "./../../../public/assets/parrot2.jpg";
+import cockatoos from "./../../../public/assets/parrots.webp";
 
 // Sign-in pages have nothing to find in search.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -33,8 +33,7 @@ export default function AuthLayout({
               {site.location}, Kenya
             </p>
             <p className="type-headline-lg text-balance">
-              Fancy pigeons &amp; ornamental fowl, raised with daily
-              care.
+              Fancy pigeons &amp; ornamental fowl, raised with daily care.
             </p>
             <p className="type-body-md text-white/90">
               48-hour live-arrival guarantee on crate delivery across Kenya.
