@@ -27,7 +27,7 @@ export function AdminSidebar() {
               size="lg"
               render={<Link href="/admin/dashboard" />}
             >
-              <BrandMark />
+              <BrandMark className="h-8" />
               <span className="flex flex-col">
                 <span className="type-title-md">Hatch Haven</span>
                 <span className="type-body-sm text-muted-foreground">
