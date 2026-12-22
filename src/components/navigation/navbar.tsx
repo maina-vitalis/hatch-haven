@@ -17,7 +17,10 @@ export function Navbar() {
 
         <Link href="/" className="type-title-md flex items-center gap-2">
           <BrandMark />
-          Hatch Haven
+          <span className="flex flex-col leading-tight">
+            <span>Hatch Haven</span>
+            <span className="text-[#CE344B]">Acres</span>{" "}
+          </span>
         </Link>
 
         <nav className="ml-6 hidden gap-6 lg:flex">
