@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: photoHosts.map((host) => new URL(`${host}/products/**`)),
-    unoptimized: true,
+    // unoptimized: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
